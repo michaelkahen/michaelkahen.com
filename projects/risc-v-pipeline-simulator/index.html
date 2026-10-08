@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>RISC-V Pipeline Simulator | Michael Kahen</title>
+  <meta name="description" content="Step through RV32I assembly in a five-stage RISC-V pipeline simulator. Learn forwarding, load-use hazards, branch prediction, and cache timing with Michael Kahen." />
+  <meta name="author" content="Michael Kahen" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#171a18" />
+  <link rel="canonical" href="https://michaelkahen.com/projects/risc-v-pipeline-simulator/" />
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/css/project.css?v=20261008" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="RISC-V Pipeline Simulator | Michael Kahen" />
+  <meta property="og:description" content="Step through RV32I assembly in a five-stage RISC-V pipeline simulator. Learn forwarding, load-use hazards, branch prediction, and cache timing with Michael Kahen." />
+  <meta property="og:url" content="https://michaelkahen.com/projects/risc-v-pipeline-simulator/" />
+  <meta property="og:site_name" content="Michael Kahen" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://michaelkahen.com/assets/images/michael-kahen-social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Michael Kahen — Computer Engineer and Software Developer" />
+  <meta property="article:author" content="https://michaelkahen.com/" />
+  <meta property="article:published_time" content="2026-10-08T00:00:00-04:00" />
+  <meta property="article:modified_time" content="2026-10-08T00:00:00-04:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RISC-V Pipeline Simulator | Michael Kahen" />
+  <meta name="twitter:description" content="Step through RV32I assembly in a five-stage RISC-V pipeline simulator. Learn forwarding, load-use hazards, branch prediction, and cache timing with Michael Kahen." />
+  <meta name="twitter:image" content="https://michaelkahen.com/assets/images/michael-kahen-social-card.png" />
+  <meta name="twitter:image:alt" content="Michael Kahen — Computer Engineer and Software Developer" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/#guide",
+      "url": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/",
+      "headline": "RISC-V pipeline simulator",
+      "description": "Step through RV32I assembly in a five-stage RISC-V pipeline simulator. Learn forwarding, load-use hazards, branch prediction, and cache timing with Michael Kahen.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-10-08T00:00:00-04:00",
+      "dateModified": "2026-10-08T00:00:00-04:00",
+      "mainEntityOfPage": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/",
+      "author": {
+        "@id": "https://michaelkahen.com/#michael-kahen"
+      },
+      "isPartOf": {
+        "@id": "https://michaelkahen.com/#website"
+      },
+      "about": {
+        "@id": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/#software"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/#software",
+      "name": "RISC-V Pipeline Lab",
+      "url": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/",
+      "description": "I built RISC-V Pipeline Lab to make CPU execution visible. Write RV32I assembly, step through a five-stage pipeline, and inspect forwarding, stalls, branch prediction, cache timing, registers, and memory in the browser.",
+      "codeRepository": "https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/cpu.js",
+      "programmingLanguage": "JavaScript",
+      "author": {
+        "@id": "https://michaelkahen.com/#michael-kahen"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelkahen.com/#michael-kahen",
+      "name": "Michael Kahen",
+      "alternateName": "michaelkahen",
+      "url": "https://michaelkahen.com/",
+      "sameAs": [
+        "https://github.com/michaelkahen",
+        "https://www.linkedin.com/in/michaelkahen/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Michael Kahen",
+          "item": "https://michaelkahen.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "RISC-V pipeline simulator",
+          "item": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#guide">Skip to project guide</a>
+  <header class="project-header">
+    <a class="project-identity" href="/"><img src="/assets/icons/favicon.svg" width="38" height="38" alt="" /><span>MICHAEL KAHEN<small>COMPUTER ENGINEER</small></span></a>
+    <nav aria-label="Portfolio navigation"><a href="/#projects">Projects</a><a href="/#resume">Resume</a><a href="/#contact">Contact</a></nav>
+  </header>
+  <main id="guide" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">RISC-V Pipeline Lab</span></nav>
+    <article>
+      <header class="guide-intro">
+        <div><p class="eyebrow">RISC-V Pipeline Lab · PROJECT GUIDE</p>
+          <h1>RISC-V pipeline simulator</h1>
+          <p class="guide-lede">I built RISC-V Pipeline Lab to make CPU execution visible. Write RV32I assembly, step through a five-stage pipeline, and inspect forwarding, stalls, branch prediction, cache timing, registers, and memory in the browser.</p>
+          <p class="guide-meta">By <a href="/">Michael Kahen</a> · <time datetime="2026-10-08">October 8, 2026</time></p>
+        </div>
+        <img class="guide-art" src="/assets/icons/cpu-core.svg" width="320" height="240" alt="" />
+      </header>
+      <p class="topics">RISC-V · Computer architecture · Pipeline hazards · JavaScript</p>
+      <div class="guide-actions"><a class="button button-primary" href="/#cpu">Launch RISC-V Pipeline Lab <span aria-hidden="true">→</span></a><a class="button" href="https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/cpu.js">View source on GitHub</a></div>
+      <p class="demo-note">The interactive demo opens in my portfolio and requires JavaScript. This guide is readable without it.</p>
+      <nav class="contents" aria-label="Guide contents"><strong>In this guide</strong><ul><li><a href="#start">Try the simulator</a></li>
+<li><a href="#pipeline">Five pipeline stages</a></li>
+<li><a href="#hazards">Forwarding and load-use hazards</a></li>
+<li><a href="#prediction">Branch prediction and cache timing</a></li>
+<li><a href="#verification">Assembler and verification</a></li>
+<li><a href="#limits">Scope and limitations</a></li></ul></nav>
+      <div class="guide-content">
+<section id="start" aria-labelledby="start-title">
+  <h2 id="start-title">Try the simulator</h2>
+  <ol>
+    <li>Open the CPU lab. The default Fibonacci program writes ten values to data memory.</li>
+    <li>Choose <strong>Step cycle</strong> to advance a single clock cycle, or <strong>Run</strong> to execute at the selected speed.</li>
+    <li>Inspect the pipeline and switch between Registers, Memory, Cache, and Predictor to connect execution to state changes.</li>
+    <li>Edit the assembly and select <strong>Assemble</strong> to load your program. Assembly errors include a source line.</li>
+  </ol>
+  <p>The sample programs include Fibonacci sequence, Array sum, Branch predictor, and Forwarding network. Start with Forwarding network to see dependencies in a short program, then use Array sum to observe repeated load-use hazards.</p>
+</section>
+<section id="pipeline" aria-labelledby="pipeline-title">
+  <h2 id="pipeline-title">What the five pipeline stages do</h2>
+  <p>The lab models an in-order pipeline. Multiple instructions can occupy different stages during the same cycle; one click on Step cycle advances the whole pipeline, rather than completing one instruction.</p>
+  <div class="table-wrap" role="region" aria-label="Pipeline stages" tabindex="0">
+  <table><caption>The five stages in this simulator</caption>
+    <thead><tr><th scope="col">Stage</th><th scope="col">Operation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">IF · Instruction fetch</th><td>Fetch the instruction at the current program counter.</td></tr>
+      <tr><th scope="row">ID · Decode</th><td>Decode the instruction and read its source registers.</td></tr>
+      <tr><th scope="row">EX · Execute</th><td>Compute an arithmetic result, address, or branch decision.</td></tr>
+      <tr><th scope="row">MEM · Memory</th><td>Read or write data memory, including modeled cache delays.</td></tr>
+      <tr><th scope="row">WB · Writeback</th><td>Commit the instruction's result to its destination register.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Filling and draining the pipeline takes cycles. The displayed cycles per instruction (CPI) is total cycles divided by retired instructions, so short programs include a noticeable startup and drain cost. A stall adds time without retiring an additional instruction.</p>
+</section>
+<section id="hazards" aria-labelledby="hazards-title">
+  <h2 id="hazards-title">Forwarding and load-use hazards</h2>
+  <p>A data dependency occurs when an instruction needs a value produced by an earlier instruction. The lab forwards available results from later pipeline stages so dependent arithmetic can proceed without waiting for every value to reach the register file.</p>
+  <p>Paste this example into the editor and assemble it. Step through the two dependent arithmetic instructions, then inspect <code>t1</code> and <code>t2</code> after writeback.</p>
+  <pre data-riscv-example="forwarding" tabindex="0" aria-label="RISC-V forwarding example"><code>li   t0, 7
+addi t1, t0, 5
+add  t2, t1, t0
+halt</code></pre>
+  <p>The final values are <code>t1 = 12</code> and <code>t2 = 19</code>. Forwarding changes when a value is available to a dependent instruction, while preserving the program's result.</p>
+  <p>A load-use dependency needs a different response: the next instruction requires memory data that is not yet ready. This example inserts one data-hazard bubble. Turn off Data cache to observe that bubble without an additional cache-miss delay.</p>
+  <pre data-riscv-example="load-use" tabindex="0" aria-label="RISC-V load-use hazard example"><code>li   t0, 19
+sw   t0, 0(zero)
+lw   t1, 0(zero)
+addi t2, t1, 1
+halt</code></pre>
+  <p>The result is <code>t2 = 20</code>. Watch the load move through MEM and the dependent instruction wait before entering EX. The stall preserves correctness instead of letting the dependent instruction use an old register value.</p>
+</section>
+<section id="prediction" aria-labelledby="prediction-title">
+  <h2 id="prediction-title">Branch prediction and cache timing</h2>
+  <p>The lab offers static not-taken prediction and an adaptive predictor with two-bit saturating counters. When a branch resolves differently from its prediction, the pipeline flushes younger instructions from the wrong path and redirects fetching.</p>
+  <p>Run the Branch predictor sample to completion with each predictor mode. Compare prediction accuracy, flushes, cycle count, and CPI. Changing the predictor resets execution, giving each run a fresh starting state.</p>
+  <p>The direct-mapped data cache has eight lines of sixteen bytes each. A first access to a block misses; later accesses to its cached block can hit. Blocks that map to the same line can replace one another. Writes update both the cached line and data memory.</p>
+  <p>Run Array sum with Data cache enabled and disabled to compare the modeled timing. Disabling the cache uses direct memory accesses in this lab. These measurements describe this simulator's timing model, rather than a benchmark for a physical processor.</p>
+</section>
+<section id="verification" aria-labelledby="verification-title">
+  <h2 id="verification-title">Assembler and verification</h2>
+  <p>I implemented a two-pass assembler that resolves labels, expands supported pseudo-instructions, and emits RV32I machine-code words. Source mapping connects expanded instructions back to the editor. For example, a large <code>li</code> immediate can expand into more than one instruction.</p>
+  <p>The repository tests compare the pipeline's final registers and memory with an independent sequential reference model. They cover the included samples, generated dependency programs, instruction encodings, forwarding, branch flushes, cache behavior, and invalid memory accesses. This catches differences in architectural results even when the execution paths differ.</p>
+  <p>Read the <a href="https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/cpu.js">simulator and assembler source</a> and the <a href="https://github.com/michaelkahen/michaelkahen.com/blob/main/tests/cpu.test.js">CPU regression tests</a>. The <a href="https://docs.riscv.org/reference/isa/unpriv/rv32.html">official RV32I specification</a> describes the instruction set; the five-stage timing model is my implementation choice.</p>
+</section>
+<section id="limits" aria-labelledby="limits-title">
+  <h2 id="limits-title">Scope and limitations</h2>
+  <p>This is an educational browser model for supported RV32I integer instructions. Memory operations use the word instructions <code>lw</code> and <code>sw</code>. The lab provides 4 KiB of data memory and checks word alignment and memory bounds. It is not a complete operating-system environment: the lab does not model privileged execution, virtual memory, a full peripheral system, or every RISC-V extension. The <code>halt</code> pseudo-instruction ends the sample programs.</p>
+</section></div>
+      <aside class="related" aria-labelledby="related-title"><h2 id="related-title">More of my work</h2><p><a href="/projects/ascii-ecosystem/">ASCII ecosystem simulation</a> · <a href="/#projects">All projects</a></p><p>I'm a computer engineer and Stony Brook University Class of 2025 graduate. <a href="/#resume">View my resume</a> or <a href="mailto:michael@michaelkahen.com">email me about a role or project</a>.</p></aside>
+    </article>
+  </main>
+  <footer class="project-footer"><a href="/">Michael Kahen</a><a href="https://github.com/michaelkahen">GitHub</a><a href="https://www.linkedin.com/in/michaelkahen/">LinkedIn</a></footer>
+</body>
+</html>

@@ -11,10 +11,19 @@ support the theme without relying on external frameworks or game assets.
 
 ## Experience
 
-I built the portfolio as a single-page experience centered on my work as a
-computer engineer and Stony Brook University Class of 2025 graduate.
-Hash-based views preserve the feeling of operating one connected system while
-giving each major section a distinct route.
+I built the portfolio around my work as a computer engineer and Stony Brook
+University Class of 2025 graduate. The [live portfolio](https://michaelkahen.com/)
+uses hash-based views for its factory interface and interactive demos.
+Static project guides give each project a permanent, independently readable URL:
+
+- [RISC-V pipeline simulator](https://michaelkahen.com/projects/risc-v-pipeline-simulator/):
+  five-stage execution, forwarding, load-use hazards, branch prediction, cache
+  timing, and executable assembly examples.
+- [ASCII ecosystem simulation](https://michaelkahen.com/projects/ascii-ecosystem/):
+  agent behavior, procedural habitats, inheritance, fixed-step updates, and
+  Canvas 2D rendering.
+
+The guides link to the original demos and remain readable without JavaScript.
 
 I designed the interface for keyboard, pointer, and touch use. It includes
 focus management, live announcements, semantic controls, responsive layouts,
@@ -31,6 +40,10 @@ I intentionally keep the production site self-contained:
   preferences, and interactions.
 - `assets/icons/` contains the original SVG artwork and site identity.
 - `assets/documents/` contains portfolio documents.
+- `projects/*/index.html` contains static project guides with their own titles,
+  descriptions, canonicals, and structured data.
+- `assets/css/project.css` styles the guides without a JavaScript dependency.
+- `sitemap.xml` lists the homepage and both project guides.
 
 ## Performance
 
@@ -53,7 +66,12 @@ node --test tests/*.test.js
 ```
 
 The suite checks site behavior, accessibility-related markup, resource budgets,
-unique IDs, image dimensions, and new-tab link isolation.
+unique IDs, image dimensions, and new-tab link isolation. It also checks every
+sitemap page, local links and fragments, structured-data dates, and the actual
+results of the assembly examples published in the CPU guide.
+
+For the October 2026 search baseline and deployment checks, see
+[the Search Console audit](docs/search-audit.md).
 
 ## Repository Structure
 
@@ -71,6 +89,7 @@ unique IDs, image dimensions, and new-tab link isolation.
 │   ├── css/
 │   │   ├── cpu.css
 │   │   ├── ecosystem.css
+│   │   ├── project.css
 │   │   └── site.css
 │   ├── documents/
 │   │   ├── Michael_Kahen_Resume.pdf
@@ -95,8 +114,15 @@ unique IDs, image dimensions, and new-tab link isolation.
 │       ├── cpu.js
 │       ├── ecosystem.js
 │       └── site.js
+├── projects/
+│   ├── ascii-ecosystem/
+│   │   └── index.html
+│   └── risc-v-pipeline-simulator/
+│       └── index.html
 └── tests/
     ├── cpu.test.js
+    ├── search.test.js
+    ├── site-behavior.test.js
     └── site.test.js
 ```
 

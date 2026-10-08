@@ -12,7 +12,7 @@
     <title>Michael Kahen | Computer Engineer &amp; Software Developer</title>
     <meta
       name="description"
-      content="Michael Kahen is a computer engineer building software, developer tools, and automations. Explore his RISC-V pipeline lab, ecosystem simulation, and resume."
+      content="Michael Kahen is a Stony Brook computer engineering graduate. Explore his RISC-V pipeline simulator, JavaScript ecosystem simulation, and resume."
     />
     <meta name="author" content="Michael Kahen" />
     <meta
@@ -50,7 +50,7 @@
     />
     <meta
       property="og:description"
-      content="Michael Kahen is a computer engineer building software, developer tools, and automations. Explore his RISC-V pipeline lab, ecosystem simulation, and resume."
+      content="Michael Kahen is a Stony Brook computer engineering graduate. Explore his RISC-V pipeline simulator, JavaScript ecosystem simulation, and resume."
     />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://michaelkahen.com/" />
@@ -81,7 +81,7 @@
     />
     <meta
       name="twitter:description"
-      content="Michael Kahen is a computer engineer building software, developer tools, and automations. Explore his RISC-V pipeline lab, ecosystem simulation, and resume."
+      content="Michael Kahen is a Stony Brook computer engineering graduate. Explore his RISC-V pipeline simulator, JavaScript ecosystem simulation, and resume."
     />
     <meta
       name="twitter:image"
@@ -114,11 +114,11 @@
             "inLanguage": "en-US",
             "isPartOf": { "@id": "https://michaelkahen.com/#website" },
             "mainEntity": { "@id": "https://michaelkahen.com/#michael-kahen" },
-            "dateCreated": "2026-07-15",
-            "dateModified": "2026-09-07",
+            "dateCreated": "2026-07-15T00:00:00-04:00",
+            "dateModified": "2026-10-08T00:00:00-04:00",
             "hasPart": [
-              { "@id": "https://michaelkahen.com/#biosphere-project" },
-              { "@id": "https://michaelkahen.com/#risc-v-project" },
+              { "@id": "https://michaelkahen.com/projects/ascii-ecosystem/#software" },
+              { "@id": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/#software" },
               { "@id": "https://michaelkahen.com/#resume-document" }
             ]
           },
@@ -127,6 +127,7 @@
             "@id": "https://michaelkahen.com/#michael-kahen",
             "name": "Michael Kahen",
             "givenName": "Michael",
+            "alternateName": "michaelkahen",
             "familyName": "Kahen",
             "url": "https://michaelkahen.com/",
             "mainEntityOfPage": {
@@ -158,20 +159,20 @@
           },
           {
             "@type": "SoftwareSourceCode",
-            "@id": "https://michaelkahen.com/#biosphere-project",
+            "@id": "https://michaelkahen.com/projects/ascii-ecosystem/#software",
             "name": "Biosphere Unit",
             "description": "I built a real-time autonomous ASCII ecosystem with procedural terrain, evolving wildlife, weather, resources, and population telemetry.",
-            "url": "https://michaelkahen.com/#projects",
+            "url": "https://michaelkahen.com/projects/ascii-ecosystem/",
             "codeRepository": "https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/ecosystem.js",
             "programmingLanguage": "JavaScript",
             "author": { "@id": "https://michaelkahen.com/#michael-kahen" }
           },
           {
             "@type": "SoftwareSourceCode",
-            "@id": "https://michaelkahen.com/#risc-v-project",
+            "@id": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/#software",
             "name": "RISC-V Pipeline Lab",
             "description": "I built an interactive cycle-level RV32I CPU debugger with editable assembly, pipeline hazards, branch prediction, cache timing, and differential verification.",
-            "url": "https://michaelkahen.com/#cpu",
+            "url": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/",
             "codeRepository": "https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/cpu.js",
             "programmingLanguage": "JavaScript",
             "author": { "@id": "https://michaelkahen.com/#michael-kahen" }
@@ -192,7 +193,7 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="assets/css/site.css?v=20260907" />
+    <link rel="stylesheet" href="assets/css/site.css?v=20261008" />
     <script defer src="assets/js/site.js?v=20260907"></script>
   </head>
   <body>
@@ -718,7 +719,7 @@
 
             <p class="factory-instruction">
               <span aria-hidden="true">[ LMB ]</span>
-              Select a machine
+              Select a machine or scroll to read about my work
               <span
                 class="factory-instruction__divider"
                 aria-hidden="true"
@@ -726,6 +727,34 @@
               Keyboard navigation available
             </p>
           </div>
+          <section class="portfolio-overview" aria-labelledby="about-title">
+            <p class="section-label">ENGINEERING NOTES</p>
+            <h2 id="about-title">Computer engineering and software projects</h2>
+            <p>I'm Michael Kahen, a computer engineer and Stony Brook University
+              Class of 2025 graduate. I build software, developer tools, and
+              automations. My projects bring computer architecture and autonomous
+              simulation into the browser with JavaScript.</p>
+            <div class="portfolio-overview__grid">
+              <article>
+                <h3><a href="/projects/risc-v-pipeline-simulator/">RISC-V pipeline simulator</a></h3>
+                <p>Write RV32I assembly and step through a five-stage CPU pipeline.
+                  My RISC-V Pipeline Lab exposes forwarding, load-use stalls,
+                  branch prediction, data-cache timing, and register changes.</p>
+                <a href="/projects/risc-v-pipeline-simulator/">Read the architecture guide and try the CPU lab →</a>
+              </article>
+              <article>
+                <h3><a href="/projects/ascii-ecosystem/">ASCII ecosystem simulation</a></h3>
+                <p>Watch autonomous wildlife seek food, hunt, reproduce, and
+                  inherit traits in a procedural world. My Biosphere Unit combines
+                  fixed-step agent behavior with responsive Canvas 2D rendering.</p>
+                <a href="/projects/ascii-ecosystem/">Read how the ecosystem works and run the simulation →</a>
+              </article>
+            </div>
+            <p>For my background, <a href="#resume">view my engineering resume</a>.
+              Have a role or project to discuss? <a href="#contact">Contact me</a>,
+              browse <a href="https://github.com/michaelkahen">my GitHub projects</a>,
+              or connect on <a href="https://www.linkedin.com/in/michaelkahen/">LinkedIn</a>.</p>
+          </section>
         </section>
 
         <section
@@ -915,6 +944,7 @@
                     <span>Procedural Generation</span>
                   </div>
 
+                  <p class="project-guide-link"><a href="/projects/ascii-ecosystem/">Read the project guide →</a></p>
                   <div class="window-actions">
                     <a
                       class="industrial-button industrial-button--primary"
@@ -1028,6 +1058,7 @@
                     <span>Verification</span>
                   </div>
 
+                  <p class="project-guide-link"><a href="/projects/risc-v-pipeline-simulator/">Read the project guide →</a></p>
                   <div class="window-actions">
                     <a
                       class="industrial-button industrial-button--primary"
