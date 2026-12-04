@@ -3844,7 +3844,7 @@ html:not(.js) .quickbar {
 	}
 }
 
-/* Fallback content stays useful without scripts, including both projects. */
+/* Show every project when the project selector is unavailable. */
 html:not(.js) .project-detail[hidden] {
 	display: grid !important;
 }
@@ -3951,3 +3951,24 @@ html:not(.js) .noscript-notice {
 .project-guide-link { margin: 16px 0; line-height: 1.5; }
 @media (max-width: 640px) { .portfolio-overview__grid { grid-template-columns: 1fr; } }
 @media print { .portfolio-overview__grid { display: block; } }
+
+.project-slot__icon--storefront img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 75% center;
+}
+
+.project-detail__screen--storefront {
+	aspect-ratio: 8 / 5;
+	background: #171a18;
+}
+
+.project-detail__screen--storefront img {
+	width: 100%;
+	filter: none;
+}
+
+.project-detail__screen--storefront::after {
+	content: none;
+}

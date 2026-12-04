@@ -14,7 +14,12 @@ support the theme without relying on external frameworks or game assets.
 I built the portfolio around my work as a computer engineer and Stony Brook
 University Class of 2025 graduate. The [live portfolio](https://michaelkahen.com/)
 uses hash-based views for its factory interface and interactive demos.
-Static project guides give each project a permanent, independently readable URL:
+Each project has a permanent guide or case study.
+
+- [Ninety Union](https://michaelkahen.com/projects/ninety-union/) covers the live
+  storefront, commerce backend, creator portal, and Squarespace migration.
+- [Orders Process](https://michaelkahen.com/projects/orders-process/) covers
+  warehouse pick sheets, Supabase batch storage, and barcode verification.
 
 - [RISC-V pipeline simulator](https://michaelkahen.com/projects/risc-v-pipeline-simulator/):
   five-stage execution, forwarding, load-use hazards, branch prediction, cache
@@ -23,7 +28,7 @@ Static project guides give each project a permanent, independently readable URL:
   agent behavior, procedural habitats, inheritance, fixed-step updates, and
   Canvas 2D rendering.
 
-The guides link to the original demos and remain readable without JavaScript.
+The guides and case studies are readable without JavaScript.
 
 I designed the interface for keyboard, pointer, and touch use. It includes
 focus management, live announcements, semantic controls, responsive layouts,
@@ -109,13 +114,18 @@ For the October 2026 search baseline and deployment checks, see
 │   │   ├── project-assembler.svg
 │   │   └── resume-archive.svg
 │   ├── images/
-│   │   └── michael-kahen-social-card.png
+│   │   ├── michael-kahen-social-card.png
+│   │   └── ninety-union-storefront.webp
 │   └── js/
 │       ├── cpu.js
 │       ├── ecosystem.js
 │       └── site.js
 ├── projects/
 │   ├── ascii-ecosystem/
+│   │   └── index.html
+│   ├── ninety-union/
+│   │   └── index.html
+│   ├── orders-process/
 │   │   └── index.html
 │   └── risc-v-pipeline-simulator/
 │       └── index.html

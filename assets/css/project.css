@@ -32,6 +32,10 @@ h2 { font-size: 28px; margin: 0 0 20px; }
 .guide-lede { font-size: 19px; }
 .guide-meta, .demo-note { color: var(--muted); font-size: 14px; }
 .guide-art { width: 100%; height: auto; }
+.guide-intro--text { display: block; max-width: 760px; }
+.guide-figure { max-width: 760px; margin: 32px 0; }
+.guide-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.guide-figure figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
 .topics { margin: 24px 0; }
 .guide-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 20px; border: 1px solid var(--line); text-decoration: none; font-weight: 700; background: var(--panel); }
@@ -72,5 +76,5 @@ thead { background: var(--panel); }
   main { max-width: none; padding: 0; }
   .guide-intro { display: block; }
   .guide-content, .related { max-width: none; }
-  pre, table, .related { break-inside: avoid; background: white; }
+  pre, table, .related, .guide-figure { break-inside: avoid; background: white; }
 }

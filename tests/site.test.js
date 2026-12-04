@@ -36,7 +36,7 @@ test("the critical path loads only the shared stylesheet and boot controller", (
 		.map((tag) => attribute(tag, "src"))
 		.filter(Boolean);
 
-	assert.deepEqual(stylesheetUrls, ["assets/css/site.css?v=20261008"]);
+	assert.deepEqual(stylesheetUrls, ["assets/css/site.css?v=20261204"]);
 	assert.deepEqual(scriptUrls, ["assets/js/site.js?v=20260907"]);
 	assert.match(
 		tags("script").find(
@@ -75,6 +75,8 @@ test("search and social descriptions identify the owner and featured work", () =
 	for (const tag of descriptions) {
 		assert.match(attribute(tag, "content"), /Michael Kahen/);
 		assert.match(attribute(tag, "content"), /RISC-V/);
+		assert.match(attribute(tag, "content"), /Ninety Union/);
+		assert.match(attribute(tag, "content"), /Orders Process/);
 	}
 	const schema = JSON.parse(
 		html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],

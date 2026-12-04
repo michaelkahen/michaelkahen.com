@@ -21,7 +21,8 @@ function schema(html) {
 
 test("every submitted page has one self canonical and a unique search description", () => {
   assert.equal(new Set(urls).size, urls.length);
-  assert.equal(guides.length, 2);
+  assert.ok(urls.includes(origin + "/projects/ninety-union/"));
+  assert.ok(urls.includes(origin + "/projects/orders-process/"));
   const descriptions = new Set();
   const titles = new Set();
   for (const { url, html } of pages) {

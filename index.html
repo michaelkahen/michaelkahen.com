@@ -12,7 +12,7 @@
     <title>Michael Kahen | Computer Engineer &amp; Software Developer</title>
     <meta
       name="description"
-      content="Michael Kahen is a Stony Brook computer engineering graduate. Explore his RISC-V pipeline simulator, JavaScript ecosystem simulation, and resume."
+      content="Explore Michael Kahen’s engineering projects, including Ninety Union commerce, Orders Process warehouse automation, and a RISC-V pipeline simulator."
     />
     <meta name="author" content="Michael Kahen" />
     <meta
@@ -50,7 +50,7 @@
     />
     <meta
       property="og:description"
-      content="Michael Kahen is a Stony Brook computer engineering graduate. Explore his RISC-V pipeline simulator, JavaScript ecosystem simulation, and resume."
+      content="Explore Michael Kahen’s engineering projects, including Ninety Union commerce, Orders Process warehouse automation, and a RISC-V pipeline simulator."
     />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://michaelkahen.com/" />
@@ -81,7 +81,7 @@
     />
     <meta
       name="twitter:description"
-      content="Michael Kahen is a Stony Brook computer engineering graduate. Explore his RISC-V pipeline simulator, JavaScript ecosystem simulation, and resume."
+      content="Explore Michael Kahen’s engineering projects, including Ninety Union commerce, Orders Process warehouse automation, and a RISC-V pipeline simulator."
     />
     <meta
       name="twitter:image"
@@ -115,8 +115,10 @@
             "isPartOf": { "@id": "https://michaelkahen.com/#website" },
             "mainEntity": { "@id": "https://michaelkahen.com/#michael-kahen" },
             "dateCreated": "2026-07-15T00:00:00-04:00",
-            "dateModified": "2026-10-08T00:00:00-04:00",
+            "dateModified": "2026-12-04T00:00:00-05:00",
             "hasPart": [
+              { "@id": "https://michaelkahen.com/projects/ninety-union/#case-study" },
+              { "@id": "https://michaelkahen.com/projects/orders-process/#case-study" },
               { "@id": "https://michaelkahen.com/projects/ascii-ecosystem/#software" },
               { "@id": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/#software" },
               { "@id": "https://michaelkahen.com/#resume-document" }
@@ -193,7 +195,7 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261008" />
+    <link rel="stylesheet" href="assets/css/site.css?v=20261204" />
     <script defer src="assets/js/site.js?v=20260907"></script>
   </head>
   <body>
@@ -545,7 +547,7 @@
                   <small>PROJECTS</small>
                 </span>
                 <span class="machine__metadata alt-data"
-                  >UNIT A-01 // 2 RECIPES</span
+                  >UNIT A-01 // 4 RECIPES</span
                 >
                 <span
                   class="machine-tooltip"
@@ -732,9 +734,19 @@
             <h2 id="about-title">Computer engineering and software projects</h2>
             <p>I'm Michael Kahen, a computer engineer and Stony Brook University
               Class of 2025 graduate. I build software, developer tools, and
-              automations. My projects bring computer architecture and autonomous
-              simulation into the browser with JavaScript.</p>
+              automations. My projects span e-commerce, warehouse operations,
+              computer architecture, and autonomous simulation.</p>
             <div class="portfolio-overview__grid">
+              <article>
+                <h3><a href="/projects/ninety-union/">Ninety Union</a></h3>
+                <p>Live storefront, commerce Admin, creator portal, and Squarespace migration.</p>
+                <a href="/projects/ninety-union/">Read the case study →</a>
+              </article>
+              <article>
+                <h3><a href="/projects/orders-process/">Orders Process</a></h3>
+                <p>Warehouse pick-sheet generation and scanner verification for shoes and shipping labels.</p>
+                <a href="/projects/orders-process/">Read the case study →</a>
+              </article>
               <article>
                 <h3><a href="/projects/risc-v-pipeline-simulator/">RISC-V pipeline simulator</a></h3>
                 <p>Write RV32I assembly and step through a five-stage CPU pipeline.
@@ -788,17 +800,57 @@
               >
                 <div class="subheader">
                   <h2 id="project-catalog-title">Production queue</h2>
-                  <span>2 / 2</span>
+                  <span>4 / 4</span>
                 </div>
                 <button
                   class="project-slot is-selected"
                   type="button"
+                  data-project-selector="ninety-union"
+                  data-project-name="Ninety Union"
+                  data-project-code="NINETY-UNION-01"
+                  data-project-source="NINETYUNION.COM"
+                  aria-controls="ninety-union-project-detail"
+                  aria-pressed="true"
+                >
+                  <span class="project-slot__icon project-slot__icon--storefront">
+                    <img src="assets/images/ninety-union-storefront.webp" alt="" width="1152" height="720" loading="lazy" decoding="async" />
+                    <span aria-hidden="true">01</span>
+                  </span>
+                  <span class="project-slot__copy">
+                    <strong>Ninety Union</strong>
+                    <small>E-commerce platform</small>
+                  </span>
+                  <span class="project-slot__status"><i></i> LIVE</span>
+                </button>
+                <button
+                  class="project-slot"
+                  type="button"
+                  data-project-selector="orders-process"
+                  data-project-name="Orders Process"
+                  data-project-code="ORDERS-PROCESS-02"
+                  data-project-source="ORDERS-PROCESS"
+                  aria-controls="orders-process-project-detail"
+                  aria-pressed="false"
+                >
+                  <span class="project-slot__icon">
+                    <img src="assets/icons/project-assembler.svg" alt="" width="96" height="72" loading="lazy" decoding="async" />
+                    <span aria-hidden="true">02</span>
+                  </span>
+                  <span class="project-slot__copy">
+                    <strong>Orders Process</strong>
+                    <small>Warehouse automation</small>
+                  </span>
+                  <span class="project-slot__status"><i></i> CASE STUDY</span>
+                </button>
+                <button
+                  class="project-slot"
+                  type="button"
                   data-project-selector="biosphere"
                   data-project-name="Biosphere Unit"
-                  data-project-code="BIOSPHERE-UNIT-01"
+                  data-project-code="BIOSPHERE-UNIT-03"
                   data-project-source="/ECOSYSTEM.JS"
                   aria-controls="biosphere-project-detail"
-                  aria-pressed="true"
+                  aria-pressed="false"
                 >
                   <span class="project-slot__icon">
                     <img
@@ -809,7 +861,7 @@
                       loading="lazy"
                       decoding="async"
                     />
-                    <span>01</span>
+                    <span>03</span>
                   </span>
                   <span class="project-slot__copy">
                     <strong>Biosphere Unit</strong>
@@ -822,7 +874,7 @@
                   type="button"
                   data-project-selector="cpu"
                   data-project-name="RISC-V Pipeline Lab"
-                  data-project-code="RISCV-PIPELINE-02"
+                  data-project-code="RISCV-PIPELINE-04"
                   data-project-source="/CPU.JS"
                   aria-controls="cpu-project-detail"
                   aria-pressed="false"
@@ -836,7 +888,7 @@
                       loading="lazy"
                       decoding="async"
                     />
-                    <span>02</span>
+                    <span>04</span>
                   </span>
                   <span class="project-slot__copy">
                     <strong>RISC-V Pipeline Lab</strong>
@@ -846,18 +898,75 @@
                 </button>
                 <div class="catalog-readout">
                   <span>SELECTED</span>
-                  <strong data-project-readout-name>BIOSPHERE-UNIT-01</strong>
+                  <strong data-project-readout-name>NINETY-UNION-01</strong>
                   <span class="alt-data" data-project-readout-source
-                    >SOURCE: /ECOSYSTEM.JS</span
+                    >SOURCE: NINETYUNION.COM</span
                   >
                 </div>
               </aside>
+
+              <article class="project-detail" id="ninety-union-project-detail" data-project-detail="ninety-union" aria-labelledby="ninety-union-project-title">
+                <div class="project-detail__visual">
+                  <div class="project-detail__screen project-detail__screen--storefront">
+                    <img src="assets/images/ninety-union-storefront.webp" alt="Ninety Union storefront homepage" width="1152" height="720" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="project-detail__telemetry">
+                    <span><i class="status-light status-light--green"></i> LIVE STOREFRONT</span>
+                  </div>
+                </div>
+                <div class="project-detail__content">
+                  <p class="section-label">LIVE E-COMMERCE PLATFORM</p>
+                  <h2 id="ninety-union-project-title">Ninety Union</h2>
+                  <p class="project-lede">I built and launched a multi-brand footwear store with a commerce Admin and creator portal.</p>
+                  <dl class="project-specs">
+                    <div><dt>Storefront</dt><dd>Catalog search, customer accounts, and Stripe checkout</dd></div>
+                    <div><dt>Creators</dt><dd>Applications, promotion codes, and commissions</dd></div>
+                    <div><dt>Migration</dt><dd>9,445 variants reconciled, with historical orders and URLs preserved</dd></div>
+                  </dl>
+                  <div class="project-tags" role="group" aria-label="Technologies">
+                    <span>Next.js</span><span>Medusa</span><span>PostgreSQL</span><span>Stripe</span>
+                  </div>
+                  <div class="window-actions">
+                    <a class="industrial-button industrial-button--primary" href="/projects/ninety-union/">Read case study <span aria-hidden="true">→</span></a>
+                    <a class="industrial-button" href="https://ninetyunion.com/">Visit live site <span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-detail" id="orders-process-project-detail" data-project-detail="orders-process" aria-labelledby="orders-process-project-title" hidden>
+                <div class="project-detail__visual" aria-hidden="true">
+                  <div class="project-detail__screen">
+                    <img src="assets/icons/project-assembler.svg" alt="" width="320" height="240" loading="lazy" decoding="async" />
+                    <span class="scan-sweep"></span>
+                    <span class="screen-corner screen-corner--tl"></span>
+                    <span class="screen-corner screen-corner--br"></span>
+                  </div>
+                  <div class="project-detail__telemetry"><span>VALIDATE</span><span>PRINT</span><span>SCAN</span></div>
+                </div>
+                <div class="project-detail__content">
+                  <p class="section-label">WAREHOUSE AUTOMATION</p>
+                  <h2 id="orders-process-project-title">Orders Process</h2>
+                  <p class="project-lede">I automated pick-sheet preparation and built a barcode workflow to verify each shipment.</p>
+                  <dl class="project-specs">
+                    <div><dt>Inputs</dt><dd>Pavo orders, OMS UPC catalog, and tracking CSVs</dd></div>
+                    <div><dt>Outputs</dt><dd>Duplex PDFs with page QR codes and optional Excel</dd></div>
+                    <div><dt>Supabase</dt><dd>Page lookup for checking each shoe UPC and shipping label</dd></div>
+                  </dl>
+                  <div class="project-tags" role="group" aria-label="Technologies">
+                    <span>Python</span><span>Streamlit</span><span>Supabase</span><span>Barcodes</span>
+                  </div>
+                  <div class="window-actions">
+                    <a class="industrial-button industrial-button--primary" href="/projects/orders-process/">Read case study <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </article>
 
               <article
                 class="project-detail"
                 id="biosphere-project-detail"
                 data-project-detail="biosphere"
                 aria-labelledby="biosphere-project-title"
+                hidden
               >
                 <div class="project-detail__visual">
                   <div class="project-detail__screen">

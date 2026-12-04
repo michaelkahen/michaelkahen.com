@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Orders Process warehouse automation | Michael Kahen</title>
+  <meta name="description" content="How Michael Kahen built a Python and Streamlit warehouse tool that generates pick sheets and uses Supabase to verify shoe UPCs and shipping labels." />
+  <meta name="author" content="Michael Kahen" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#171a18" />
+  <link rel="canonical" href="https://michaelkahen.com/projects/orders-process/" />
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/css/project.css?v=20261204" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Orders Process warehouse automation | Michael Kahen" />
+  <meta property="og:description" content="How Michael Kahen built a Python and Streamlit warehouse tool that generates pick sheets and uses Supabase to verify shoe UPCs and shipping labels." />
+  <meta property="og:url" content="https://michaelkahen.com/projects/orders-process/" />
+  <meta property="og:site_name" content="Michael Kahen" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://michaelkahen.com/assets/images/michael-kahen-social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Michael Kahen — Computer Engineer and Software Developer" />
+  <meta property="article:author" content="https://michaelkahen.com/" />
+  <meta property="article:published_time" content="2026-12-04T00:00:00-05:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Orders Process warehouse automation | Michael Kahen" />
+  <meta name="twitter:description" content="How Michael Kahen built a Python and Streamlit warehouse tool that generates pick sheets and uses Supabase to verify shoe UPCs and shipping labels." />
+  <meta name="twitter:image" content="https://michaelkahen.com/assets/images/michael-kahen-social-card.png" />
+  <meta name="twitter:image:alt" content="Michael Kahen — Computer Engineer and Software Developer" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://michaelkahen.com/projects/orders-process/#case-study",
+      "url": "https://michaelkahen.com/projects/orders-process/",
+      "headline": "Orders Process warehouse automation",
+      "description": "How Michael Kahen built a Python and Streamlit warehouse tool that generates pick sheets and uses Supabase to verify shoe UPCs and shipping labels.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-12-04T00:00:00-05:00",
+      "dateModified": "2026-12-04T00:00:00-05:00",
+      "mainEntityOfPage": "https://michaelkahen.com/projects/orders-process/",
+      "author": {
+        "@id": "https://michaelkahen.com/#michael-kahen"
+      },
+      "isPartOf": {
+        "@id": "https://michaelkahen.com/#website"
+      },
+      "about": {
+        "@id": "https://michaelkahen.com/projects/orders-process/#software"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://michaelkahen.com/projects/orders-process/#software",
+      "name": "Orders Process",
+      "url": "https://michaelkahen.com/projects/orders-process/",
+      "description": "How Michael Kahen built a Python and Streamlit warehouse tool that generates pick sheets and uses Supabase to verify shoe UPCs and shipping labels.",
+      "applicationCategory": "BusinessApplication",
+      "author": {
+        "@id": "https://michaelkahen.com/#michael-kahen"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelkahen.com/#michael-kahen",
+      "name": "Michael Kahen",
+      "url": "https://michaelkahen.com/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Michael Kahen",
+          "item": "https://michaelkahen.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Orders Process",
+          "item": "https://michaelkahen.com/projects/orders-process/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#guide">Skip to case study</a>
+  <header class="project-header">
+    <a class="project-identity" href="/"><img src="/assets/icons/favicon.svg" width="38" height="38" alt="" /><span>MICHAEL KAHEN<small>COMPUTER ENGINEER</small></span></a>
+    <nav aria-label="Portfolio navigation"><a href="/#projects">Projects</a><a href="/#resume">Resume</a><a href="/#contact">Contact</a></nav>
+  </header>
+  <main id="guide" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Orders Process</span></nav>
+    <article id="case-study">
+      <header class="guide-intro guide-intro--text">
+        <div>
+          <p class="eyebrow">CASE STUDY</p>
+          <h1>Orders Process warehouse automation</h1>
+          <p class="guide-lede">I built a warehouse tool that turns Pavo order exports and shipment tracking files into print-ready pick sheets. Staff scan the printed page, a shoe box, and its shipping label to verify the right pair is going out on the right order.</p>
+          <p class="guide-meta">By <a href="/">Michael Kahen</a> · <time datetime="2026-12-04">December 4, 2026</time></p>
+        </div>
+      </header>
+      <p class="topics">Python · Streamlit · Supabase · Excel and PDF generation · QR and barcode verification</p>
+      <nav class="contents" aria-label="Case study contents">
+        <strong>In this case study</strong>
+        <ul>
+          <li><a href="#workflow">From order exports to pick sheets</a></li>
+          <li><a href="#supabase">How Supabase connects paper to the scanner</a></li>
+          <li><a href="#verification">Barcode verification at the packing station</a></li>
+          <li><a href="#time-saved">Where the tool saves time</a></li>
+          <li><a href="#testing">Implementation and verification</a></li>
+        </ul>
+      </nav>
+      <div class="guide-content">
+        <section id="workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">From order exports to pick sheets</h2>
+          <p>Warehouse staff work from printed lists, while the order details, UPC catalog, and shipment tracking start in separate files. I built a single batch workflow that brings them together before anyone starts picking.</p>
+          <ol>
+            <li><strong>Upload the files.</strong> Staff choose the sales channel and batch, then upload the cropped Pavo Excel export and one or more tracking CSVs. The order sheet provides sales order and PO numbers, customer, item, color, size, quantity, and price.</li>
+            <li><strong>Match and validate.</strong> The tool sorts by sales order and matches each item, color, and size to the OMS UPC catalog. It accepts item-level tracking keyed by order and variant, or order-level tracking applied to all rows for that order. Missing UPCs or tracking produce a row-level report before sheets are generated.</li>
+            <li><strong>Generate the batch.</strong> The tool groups rows for printing and produces a duplex PDF with a matching scan-code page for every order page. The reverse side carries a page QR code and a skip barcode. Staff can print in high-contrast black and white or use colored order groups. They can download the PDF directly or request a ZIP with the PDF and an editable Excel workbook.</li>
+          </ol>
+        </section>
+        <section id="supabase" aria-labelledby="supabase-title">
+          <h2 id="supabase-title">How Supabase connects paper to the scanner</h2>
+          <p>The Streamlit app creates a row in Supabase’s <code>batches</code> table with the channel, source filenames, batch label, and page, order, and item counts. It then writes the expected pick rows to <code>batch_items</code>, where each row has a batch ID, page number, and sequence, along with the sales order, item, color, size, quantity, and allowed tracking numbers.</p>
+          <p>The printed QR contains only a batch ID and page number. When staff scan it, the app reads those values and asks Supabase for the corresponding rows in print order. That lets a verification station load the same expected items without re-uploading the source spreadsheets. The app keeps the current item, pending label scan, and progress counts in the Streamlit session. Supabase supplies the expected rows for the page.</p>
+          <p>I isolated database access in a Python adapter. It loads credentials server-side, inserts rows in chunks, and attempts to remove the batch if writing its item rows fails. The scanner loads one page at a time by batch and page number.</p>
+        </section>
+        <section id="verification" aria-labelledby="verification-title">
+          <h2 id="verification-title">Barcode verification at the packing station</h2>
+          <p>The verification screen shows the current sales order, item, color, size, and quantity. The worker scans the box UPC, which the app looks up in the OMS catalog. When the variant matches, the app prompts for the shipping label and compares its tracking barcode with the saved values for that row. A wrong variant or label leaves the operator on the same expected item so they can correct it.</p>
+          <p>Each successful UPC and label pair counts toward the row’s quantity. The screen shows expected, remaining, correct, and skipped counts. If an item is missing or a label cannot be confirmed, staff can scan the printed skip barcode and move on with that pair counted as skipped. I also built a standalone UPC lookup for checking item, color, and size without a printed batch, plus English and Spanish prompts in the page verification screen.</p>
+        </section>
+        <section id="time-saved" aria-labelledby="time-saved-title">
+          <h2 id="time-saved-title">Where the tool saves time</h2>
+          <p>For batch preparation, one run replaces sorting the order sheet, cross-referencing a separate UPC catalog, searching for matching tracking numbers, and formatting the result for printing. The validation report gives staff the specific rows to fix before a batch reaches the floor.</p>
+          <p>For packing, the printed QR opens the correct page immediately. The app then checks the box and label in sequence, so operators can concentrate on exceptions instead of cross-checking identifiers across multiple files. The skip workflow also keeps one unresolved pair from blocking the rest of the page.</p>
+        </section>
+        <section id="testing" aria-labelledby="testing-title">
+          <h2 id="testing-title">Implementation and verification</h2>
+          <p>I separated the order reader, shipment matcher, scan state machine, Supabase adapter, and PDF and Excel renderers from the Streamlit interface. The scanner accepts an injected page loader, so tests can exercise page loading and scan transitions without a live database.</p>
+          <p>The automated tests cover input normalization, keeping order groups together during pagination, supported tracking formats, matching carrier barcode values, QR loading, and UPC-to-label confirmation. Output smoke tests cover PDF and Excel generation and both PDF print styles.</p>
+        </section>
+      </div>
+      <aside class="related" aria-labelledby="related-title">
+        <h2 id="related-title">More of my work</h2>
+        <p><a href="/projects/ninety-union/">Ninety Union e-commerce platform</a> · <a href="/#projects">All projects</a></p>
+        <p><a href="/#resume">View my resume</a> or <a href="mailto:michael@michaelkahen.com">email me about a role or project</a>.</p>
+      </aside>
+    </article>
+  </main>
+  <footer class="project-footer"><a href="/">Michael Kahen</a><a href="https://github.com/michaelkahen">GitHub</a><a href="https://www.linkedin.com/in/michaelkahen/">LinkedIn</a></footer>
+</body>
+</html>
