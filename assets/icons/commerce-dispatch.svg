@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="cd-title cd-desc">
+  <title id="cd-title">Commerce dispatch station</title>
+  <desc id="cd-desc">An amber shipping carton with a barcode passes beneath the green scanner of a steel conveyor station.</desc>
+  <defs>
+    <linearGradient id="cd-steel" x2="0" y2="1">
+      <stop stop-color="#a29a87"/>
+      <stop offset=".48" stop-color="#676d62"/>
+      <stop offset="1" stop-color="#333c39"/>
+    </linearGradient>
+    <linearGradient id="cd-dark" x2="0" y2="1">
+      <stop stop-color="#414c48"/>
+      <stop offset="1" stop-color="#222a29"/>
+    </linearGradient>
+    <linearGradient id="cd-carton" x2=".75" y2="1">
+      <stop stop-color="#e0a15d"/>
+      <stop offset="1" stop-color="#a25a32"/>
+    </linearGradient>
+    <linearGradient id="cd-scan" x2="0" y2="1">
+      <stop stop-color="#a1d880" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#a1d880" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="cd-stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <rect width="14" height="14" fill="#29312d"/>
+      <rect width="7" height="14" fill="#e98a35"/>
+    </pattern>
+  </defs>
+
+  <ellipse cx="160" cy="221" rx="141" ry="10" fill="#0d1412" opacity=".62"/>
+
+  <!-- Steel gantry and copper supply lines -->
+  <g stroke="#171d1b" stroke-width="4" stroke-linejoin="round">
+    <path d="M62 183V59L85 35H234l24 24v124h-34V74l-12-12H107L94 74v109z" fill="url(#cd-steel)"/>
+    <path d="M74 175V62l17-16h138l17 16v113" fill="none" stroke="#b2a894" stroke-width="2" opacity=".7"/>
+    <path d="M45 168V83l17-17m213 102V83l-17-17" fill="none" stroke-width="10"/>
+    <path d="M45 168V83l17-17m213 102V83l-17-17" fill="none" stroke="#b16b3e" stroke-width="4"/>
+    <path d="M59 166V99h39v67m125 0V99h39v67" fill="url(#cd-dark)"/>
+    <path d="M61 88h34m131 0h32" stroke="#c28a51" stroke-width="3"/>
+    <path d="M68 111h19m-19 8h19m-19 8h19m143-16h19m-19 8h19m-19 8h19" stroke="#111a18" stroke-width="3"/>
+  </g>
+
+  <!-- Scanner housing -->
+  <rect x="120" y="35" width="80" height="39" rx="7" fill="url(#cd-dark)" stroke="#171d1b" stroke-width="4"/>
+  <rect x="131" y="44" width="58" height="15" rx="3" fill="#11221c" stroke="#697a68" stroke-width="2"/>
+  <path d="M140 51h25" stroke="#b8e77f" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="180" cy="51" r="3" fill="#e99a49"/>
+  <path d="M135 70h50l36 66H99z" fill="url(#cd-scan)"/>
+
+  <!-- Carton and high-contrast shipping label -->
+  <g stroke="#372b21" stroke-width="3" stroke-linejoin="round">
+    <path d="M109 103l16-17h75l14 17v63h-105z" fill="url(#cd-carton)"/>
+    <path d="M109 103l16-17h75l14 17z" fill="#dcaa68"/>
+    <path d="M199 104l15-1v63h-15z" fill="#915231"/>
+    <path d="M150 86h18l7 17h-21z" fill="#f0c783" stroke="none"/>
+    <path d="M154 104h21v12l-5-3-6 3-5-3-5 3z" fill="#eac283" stroke="none"/>
+  </g>
+  <rect x="123" y="122" width="60" height="30" rx="3" fill="#eee6cb" stroke="#8b633f" stroke-width="2"/>
+  <path d="M132 128v17m5-17v17m6-17v17m6-17v17m5-17v17m7-17v17m5-17v17m7-17v17" stroke="#33352a" stroke-width="2"/>
+  <path d="M137 128v17m12-17v17m12-17v17" stroke="#33352a" stroke-width="4"/>
+
+  <!-- Conveyor bed and base -->
+  <g stroke="#161d1b" stroke-width="4" stroke-linejoin="round">
+    <path d="M19 176l18-18h246l18 18v24H19z" fill="url(#cd-dark)"/>
+    <path d="M19 176l18-18h246l18 18z" fill="url(#cd-steel)"/>
+    <rect x="27" y="179" width="266" height="19" rx="8" fill="#17201e"/>
+    <g fill="#7f8c7e" stroke-width="2">
+      <circle cx="39" cy="189" r="7"/><circle cx="60" cy="189" r="7"/><circle cx="81" cy="189" r="7"/>
+      <circle cx="239" cy="189" r="7"/><circle cx="260" cy="189" r="7"/><circle cx="281" cy="189" r="7"/>
+    </g>
+    <path d="M31 199h258v16H31z" fill="url(#cd-steel)"/>
+    <path d="M102 192h116v17H102z" fill="url(#cd-stripes)"/>
+    <path d="M38 214h33v8H38zm211 0h33v8h-33z" fill="#46514a"/>
+  </g>
+  <g fill="#b7e47e" stroke="#24362a" stroke-width="2">
+    <circle cx="75" cy="149" r="5"/>
+    <circle cx="246" cy="149" r="5"/>
+  </g>
+</svg>

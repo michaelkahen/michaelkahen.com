@@ -59,9 +59,28 @@ test("social previews match search metadata and point to an existing local image
     const image = new URL(meta.get("og:image"));
     assert.equal(image.origin, origin);
     assert.equal(meta.get("twitter:image"), image.href);
-    assert.ok(fs.existsSync(path.join(root, image.pathname)));
+    const imageFile = path.join(root, image.pathname);
+    assert.ok(fs.existsSync(imageFile));
+    if (image.pathname.endsWith(".png")) {
+      const png = fs.readFileSync(imageFile);
+      assert.equal(png.toString("ascii", 12, 16), "IHDR");
+      assert.equal(Number(meta.get("og:image:width")), png.readUInt32BE(16));
+      assert.equal(Number(meta.get("og:image:height")), png.readUInt32BE(20));
+    }
     assert.ok(meta.get("og:image:alt"));
     assert.equal(meta.get("twitter:image:alt"), meta.get("og:image:alt"));
+  }
+});
+
+test("each case study uses its own share card in article markup", () => {
+  for (const slug of ["ninety-union", "orders-process"]) {
+    const { html } = guides.find(({ pathname }) => pathname === "/projects/" + slug + "/");
+    const image = origin + "/assets/images/" + slug + "-social-card.png";
+    const meta = metadata(html);
+    const article = schema(html).find((entry) => entry["@type"].includes("TechArticle"));
+    assert.equal(meta.get("og:image:type"), "image/png");
+    assert.equal(meta.get("og:image"), image);
+    assert.equal(article.image, image);
   }
 });
 

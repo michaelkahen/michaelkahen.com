@@ -102,6 +102,7 @@ For the October 2026 search baseline and deployment checks, see
 │   ├── icons/
 │   │   ├── apple-touch-icon.png
 │   │   ├── biosphere-module.svg
+│   │   ├── commerce-dispatch.svg
 │   │   ├── contact-radar.svg
 │   │   ├── cpu-core.svg
 │   │   ├── favicon-48x48.png
@@ -111,10 +112,13 @@ For the October 2026 search baseline and deployment checks, see
 │   │   ├── icon-192.png
 │   │   ├── icon-512.png
 │   │   ├── linkedin-relay.svg
+│   │   ├── order-verification.svg
 │   │   ├── project-assembler.svg
 │   │   └── resume-archive.svg
 │   ├── images/
-│   │   └── michael-kahen-social-card.png
+│   │   ├── michael-kahen-social-card.png
+│   │   ├── ninety-union-social-card.png
+│   │   └── orders-process-social-card.png
 │   └── js/
 │       ├── cpu.js
 │       ├── ecosystem.js

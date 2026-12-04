@@ -10,8 +10,8 @@ matching share metadata, and a self-referencing canonical.
 The homepage profile links to the four project articles in its structured
 data. The project pages use the same author identity, and their breadcrumb
 labels match the visible navigation. Article modification dates match the
-sitemap. The Ninety Union case study shares the portfolio’s standard social
-card.
+sitemap. Ninety Union and Orders Process use project-specific share cards
+that feature their factory illustrations.
 
 Live HTTP checks confirmed the existing apex redirects, a true 404 for a
 missing path, and a sitemap listing the five canonical routes. The search

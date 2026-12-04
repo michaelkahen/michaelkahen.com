@@ -177,7 +177,7 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261204-2" />
+    <link rel="stylesheet" href="assets/css/site.css?v=20261204-3" />
     <script defer src="assets/js/site.js?v=20260907"></script>
   </head>
   <body>
@@ -792,14 +792,15 @@
                   aria-controls="ninety-union-project-detail"
                   aria-pressed="true"
                 >
-                  <span class="project-slot__icon project-slot__icon--text" aria-hidden="true">
-                    NU<span>01</span>
+                  <span class="project-slot__icon" aria-hidden="true">
+                    <img src="assets/icons/commerce-dispatch.svg" alt="" width="96" height="72" loading="lazy" decoding="async" />
+                    <span>01</span>
                   </span>
                   <span class="project-slot__copy">
                     <strong>Ninety Union</strong>
                     <small>E-commerce platform</small>
+                    <span class="project-slot__status"><i></i> LIVE</span>
                   </span>
-                  <span class="project-slot__status"><i></i> LIVE</span>
                 </button>
                 <button
                   class="project-slot"
@@ -811,15 +812,15 @@
                   aria-controls="orders-process-project-detail"
                   aria-pressed="false"
                 >
-                  <span class="project-slot__icon">
-                    <img src="assets/icons/project-assembler.svg" alt="" width="96" height="72" loading="lazy" decoding="async" />
-                    <span aria-hidden="true">02</span>
+                  <span class="project-slot__icon" aria-hidden="true">
+                    <img src="assets/icons/order-verification.svg" alt="" width="96" height="72" loading="lazy" decoding="async" />
+                    <span>02</span>
                   </span>
                   <span class="project-slot__copy">
                     <strong>Orders Process</strong>
                     <small>Warehouse automation</small>
+                    <span class="project-slot__status"><i></i> CASE STUDY</span>
                   </span>
-                  <span class="project-slot__status"><i></i> CASE STUDY</span>
                 </button>
                 <button
                   class="project-slot"
@@ -831,7 +832,7 @@
                   aria-controls="biosphere-project-detail"
                   aria-pressed="false"
                 >
-                  <span class="project-slot__icon">
+                  <span class="project-slot__icon" aria-hidden="true">
                     <img
                       src="assets/icons/biosphere-module.svg"
                       alt=""
@@ -845,8 +846,8 @@
                   <span class="project-slot__copy">
                     <strong>Biosphere Unit</strong>
                     <small>Autonomous ecosystem</small>
+                    <span class="project-slot__status"><i></i> RUNNABLE</span>
                   </span>
-                  <span class="project-slot__status"><i></i> RUNNABLE</span>
                 </button>
                 <button
                   class="project-slot"
@@ -858,7 +859,7 @@
                   aria-controls="cpu-project-detail"
                   aria-pressed="false"
                 >
-                  <span class="project-slot__icon">
+                  <span class="project-slot__icon" aria-hidden="true">
                     <img
                       src="assets/icons/cpu-core.svg"
                       alt=""
@@ -872,8 +873,8 @@
                   <span class="project-slot__copy">
                     <strong>RISC-V Pipeline Lab</strong>
                     <small>Cycle-level CPU debugger</small>
+                    <span class="project-slot__status"><i></i> RUNNABLE</span>
                   </span>
-                  <span class="project-slot__status"><i></i> RUNNABLE</span>
                 </button>
                 <div class="catalog-readout">
                   <span>SELECTED</span>
@@ -884,7 +885,16 @@
                 </div>
               </aside>
 
-              <article class="project-detail project-detail--text" id="ninety-union-project-detail" data-project-detail="ninety-union" aria-labelledby="ninety-union-project-title">
+              <article class="project-detail" id="ninety-union-project-detail" data-project-detail="ninety-union" aria-labelledby="ninety-union-project-title">
+                <div class="project-detail__visual" aria-hidden="true">
+                  <div class="project-detail__screen">
+                    <img src="assets/icons/commerce-dispatch.svg" alt="" width="320" height="240" loading="lazy" decoding="async" />
+                    <span class="scan-sweep"></span>
+                    <span class="screen-corner screen-corner--tl"></span>
+                    <span class="screen-corner screen-corner--br"></span>
+                  </div>
+                  <div class="project-detail__telemetry"><span>LIVE STOREFRONT</span></div>
+                </div>
                 <div class="project-detail__content">
                   <p class="section-label">LIVE E-COMMERCE PLATFORM</p>
                   <h2 id="ninety-union-project-title">Ninety Union</h2>
@@ -907,7 +917,7 @@
               <article class="project-detail" id="orders-process-project-detail" data-project-detail="orders-process" aria-labelledby="orders-process-project-title" hidden>
                 <div class="project-detail__visual" aria-hidden="true">
                   <div class="project-detail__screen">
-                    <img src="assets/icons/project-assembler.svg" alt="" width="320" height="240" loading="lazy" decoding="async" />
+                    <img src="assets/icons/order-verification.svg" alt="" width="320" height="240" loading="lazy" decoding="async" />
                     <span class="scan-sweep"></span>
                     <span class="screen-corner screen-corner--tl"></span>
                     <span class="screen-corner screen-corner--br"></span>
