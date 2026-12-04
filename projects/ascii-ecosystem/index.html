@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>ASCII Ecosystem Simulation in JavaScript | Michael Kahen</title>
-  <meta name="description" content="Explore Biosphere Unit, Michael Kahen’s JavaScript ecosystem simulation: autonomous wildlife, procedural terrain, inherited traits, and Canvas 2D rendering." />
+  <title>JavaScript ASCII Ecosystem Simulation | Michael Kahen</title>
+  <meta name="description" content="Run Michael Kahen’s JavaScript ecosystem simulation to see ASCII wildlife hunt, reproduce, and inherit traits in a procedural Canvas 2D world." />
   <meta name="author" content="Michael Kahen" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#171a18" />
@@ -12,10 +12,10 @@
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/assets/icons/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/assets/css/project.css?v=20261008" />
+  <link rel="stylesheet" href="/assets/css/project.css?v=20261204-2" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="ASCII Ecosystem Simulation in JavaScript | Michael Kahen" />
-  <meta property="og:description" content="Explore Biosphere Unit, Michael Kahen’s JavaScript ecosystem simulation: autonomous wildlife, procedural terrain, inherited traits, and Canvas 2D rendering." />
+  <meta property="og:title" content="JavaScript ASCII Ecosystem Simulation | Michael Kahen" />
+  <meta property="og:description" content="Run Michael Kahen’s JavaScript ecosystem simulation to see ASCII wildlife hunt, reproduce, and inherit traits in a procedural Canvas 2D world." />
   <meta property="og:url" content="https://michaelkahen.com/projects/ascii-ecosystem/" />
   <meta property="og:site_name" content="Michael Kahen" />
   <meta property="og:locale" content="en_US" />
@@ -25,10 +25,10 @@
   <meta property="og:image:alt" content="Michael Kahen — Computer Engineer and Software Developer" />
   <meta property="article:author" content="https://michaelkahen.com/" />
   <meta property="article:published_time" content="2026-10-08T00:00:00-04:00" />
-  <meta property="article:modified_time" content="2026-10-08T00:00:00-04:00" />
+  <meta property="article:modified_time" content="2026-12-04T00:00:00-05:00" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ASCII Ecosystem Simulation in JavaScript | Michael Kahen" />
-  <meta name="twitter:description" content="Explore Biosphere Unit, Michael Kahen’s JavaScript ecosystem simulation: autonomous wildlife, procedural terrain, inherited traits, and Canvas 2D rendering." />
+  <meta name="twitter:title" content="JavaScript ASCII Ecosystem Simulation | Michael Kahen" />
+  <meta name="twitter:description" content="Run Michael Kahen’s JavaScript ecosystem simulation to see ASCII wildlife hunt, reproduce, and inherit traits in a procedural Canvas 2D world." />
   <meta name="twitter:image" content="https://michaelkahen.com/assets/images/michael-kahen-social-card.png" />
   <meta name="twitter:image:alt" content="Michael Kahen — Computer Engineer and Software Developer" />
   <script type="application/ld+json">
@@ -36,14 +36,17 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "TechArticle",
-      "@id": "https://michaelkahen.com/projects/ascii-ecosystem/#guide",
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://michaelkahen.com/projects/ascii-ecosystem/#project-article",
       "url": "https://michaelkahen.com/projects/ascii-ecosystem/",
       "headline": "ASCII ecosystem simulation",
-      "description": "Explore Biosphere Unit, Michael Kahen’s JavaScript ecosystem simulation: autonomous wildlife, procedural terrain, inherited traits, and Canvas 2D rendering.",
+      "description": "Run Michael Kahen’s JavaScript ecosystem simulation to see ASCII wildlife hunt, reproduce, and inherit traits in a procedural Canvas 2D world.",
       "inLanguage": "en-US",
       "datePublished": "2026-10-08T00:00:00-04:00",
-      "dateModified": "2026-10-08T00:00:00-04:00",
+      "dateModified": "2026-12-04T00:00:00-05:00",
       "mainEntityOfPage": "https://michaelkahen.com/projects/ascii-ecosystem/",
       "author": {
         "@id": "https://michaelkahen.com/#michael-kahen"
@@ -53,7 +56,8 @@
       },
       "about": {
         "@id": "https://michaelkahen.com/projects/ascii-ecosystem/#software"
-      }
+      },
+      "image": "https://michaelkahen.com/assets/icons/biosphere-module.svg"
     },
     {
       "@type": "SoftwareSourceCode",
@@ -84,7 +88,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Michael Kahen",
+          "name": "Home",
           "item": "https://michaelkahen.com/"
         },
         {
@@ -106,13 +110,13 @@
     <nav aria-label="Portfolio navigation"><a href="/#projects">Projects</a><a href="/#resume">Resume</a><a href="/#contact">Contact</a></nav>
   </header>
   <main id="guide" tabindex="-1">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Biosphere Unit</span></nav>
-    <article>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">ASCII ecosystem simulation</span></nav>
+    <article id="project-article">
       <header class="guide-intro">
         <div><p class="eyebrow">Biosphere Unit · PROJECT GUIDE</p>
           <h1>ASCII ecosystem simulation</h1>
           <p class="guide-lede">I built Biosphere Unit as an autonomous ecosystem simulation in JavaScript. Watch ASCII wildlife find food, avoid threats, hunt, and reproduce in a procedural world, with Canvas 2D rendering and live population telemetry.</p>
-          <p class="guide-meta">By <a href="/">Michael Kahen</a> · <time datetime="2026-10-08">October 8, 2026</time></p>
+          <p class="guide-meta">By <a href="/" rel="author">Michael Kahen</a> · <time datetime="2026-10-08">October 8, 2026</time></p>
         </div>
         <img class="guide-art" src="/assets/icons/biosphere-module.svg" width="320" height="240" alt="" />
       </header>
@@ -165,7 +169,7 @@
   <h2 id="limits-title">Scope and limitations</h2>
   <p>Biosphere Unit is an interactive software experiment. Its species rules, mutation ranges, food supply, and reseeding behavior are design choices for the demo. It is not calibrated to measured ecosystems or intended to predict real wildlife populations. Birds are decorative and do not feed, hunt, or reproduce in the modeled food web.</p>
 </section></div>
-      <aside class="related" aria-labelledby="related-title"><h2 id="related-title">More of my work</h2><p><a href="/projects/risc-v-pipeline-simulator/">RISC-V pipeline simulator</a> · <a href="/#projects">All projects</a></p><p>I'm a computer engineer and Stony Brook University Class of 2025 graduate. <a href="/#resume">View my resume</a> or <a href="mailto:michael@michaelkahen.com">email me about a role or project</a>.</p></aside>
+      <aside class="related" aria-labelledby="related-title"><h2 id="related-title">More of my work</h2><p><a href="/projects/risc-v-pipeline-simulator/">RISC-V pipeline simulator</a> · <a href="/projects/orders-process/">Orders Process warehouse automation</a> · <a href="/#projects">All projects</a></p><p>I'm a computer engineer and Stony Brook University Class of 2025 graduate. <a href="/#resume">View my resume</a> or <a href="mailto:michael@michaelkahen.com">email me about a role or project</a>.</p></aside>
     </article>
   </main>
   <footer class="project-footer"><a href="/">Michael Kahen</a><a href="https://github.com/michaelkahen">GitHub</a><a href="https://www.linkedin.com/in/michaelkahen/">LinkedIn</a></footer>

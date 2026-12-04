@@ -7,11 +7,11 @@ const { PipelineCPU, runReference } = require("../assets/js/cpu.js");
 const root = path.resolve(__dirname, "..");
 const origin = "https://michaelkahen.com";
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
-const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-const pages = urls.map((url) => {
+const pages = [...sitemap.matchAll(/<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/g)].map(([, url, lastmod]) => {
   const pathname = new URL(url).pathname;
-  return { url, pathname, html: fs.readFileSync(path.join(root, pathname, "index.html"), "utf8") };
+  return { url, pathname, lastmod, html: fs.readFileSync(path.join(root, pathname, "index.html"), "utf8") };
 });
+const urls = pages.map(({ url }) => url);
 const home = pages.find((page) => page.pathname === "/");
 const guides = pages.filter((page) => page.pathname !== "/");
 
@@ -19,10 +19,19 @@ function schema(html) {
   return JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
 }
 
+function metadata(html) {
+  return new Map([...html.matchAll(/<meta\s+(?:name|property)="([^"]+)"\s+content="([^"]+)"/g)]
+    .map(([, name, value]) => [name, value]));
+}
+
 test("every submitted page has one self canonical and a unique search description", () => {
-  assert.equal(new Set(urls).size, urls.length);
-  assert.ok(urls.includes(origin + "/projects/ninety-union/"));
-  assert.ok(urls.includes(origin + "/projects/orders-process/"));
+  const projectPaths = fs.readdirSync(path.join(root, "projects"), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(root, "projects", entry.name, "index.html")))
+    .map((entry) => origin + "/projects/" + entry.name + "/");
+  assert.deepEqual([...urls].sort(), [origin + "/", ...projectPaths].sort());
+  assert.equal((sitemap.match(/<loc>/g) || []).length, urls.length);
+  const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
+  assert.ok(robots.split(/\r?\n/).includes("Sitemap: " + origin + "/sitemap.xml"));
   const descriptions = new Set();
   const titles = new Set();
   for (const { url, html } of pages) {
@@ -36,6 +45,24 @@ test("every submitted page has one self canonical and a unique search descriptio
   }
   assert.equal(descriptions.size, pages.length);
   assert.equal(titles.size, pages.length);
+});
+
+test("social previews match search metadata and point to an existing local image", () => {
+  for (const { url, html } of pages) {
+    const meta = metadata(html);
+    const title = html.match(/<title>(.*?)<\/title>/)[1].replaceAll("&amp;", "&");
+    assert.equal(meta.get("og:url"), url);
+    for (const platform of ["og", "twitter"]) {
+      assert.equal(meta.get(platform + ":title").replaceAll("&amp;", "&"), title);
+      assert.equal(meta.get(platform + ":description"), meta.get("description"));
+    }
+    const image = new URL(meta.get("og:image"));
+    assert.equal(image.origin, origin);
+    assert.equal(meta.get("twitter:image"), image.href);
+    assert.ok(fs.existsSync(path.join(root, image.pathname)));
+    assert.ok(meta.get("og:image:alt"));
+    assert.equal(meta.get("twitter:image:alt"), meta.get("og:image:alt"));
+  }
 });
 
 test("project guides are linked from visible homepage summaries and resolve without scripts", () => {
@@ -75,16 +102,29 @@ test("profile and guide schema use valid datetimes and match their visible pages
     assert.match(profile[field], datetime, field);
     assert.ok(Number.isFinite(Date.parse(profile[field])));
   }
-  for (const { url, html } of guides) {
+  assert.equal(profile.dateModified.slice(0, 10), home.lastmod);
+  for (const { url, lastmod, html } of guides) {
     const graph = schema(html);
-    const article = graph.find((entry) => entry["@type"] === "TechArticle");
+    const article = graph.find((entry) => entry["@type"].includes("TechArticle"));
+    assert.ok(article["@type"].includes("Article"));
     assert.equal(article.url, url);
+    assert.equal(article.mainEntityOfPage, url);
+    assert.ok(profile.hasPart.some((entry) => entry["@id"] === article["@id"]));
+    assert.ok(html.includes('id="' + new URL(article["@id"]).hash.slice(1) + '"'));
     assert.equal(article.headline, html.match(/<h1>(.*?)<\/h1>/)[1]);
+    const meta = metadata(html);
+    assert.equal(article.description, meta.get("description"));
     assert.match(article.datePublished, datetime);
     assert.match(article.dateModified, datetime);
+    assert.equal(article.datePublished, meta.get("article:published_time"));
+    assert.equal(article.dateModified, meta.get("article:modified_time"));
+    assert.equal(article.dateModified.slice(0, 10), lastmod);
+    assert.equal(article.author["@id"], profile.mainEntity["@id"]);
+    assert.ok(graph.some((entry) => entry["@id"] === article.author["@id"] && entry["@type"] === "Person"));
     assert.ok(graph.some((entry) => entry["@id"] === article.about["@id"]));
     const breadcrumb = graph.find((entry) => entry["@type"] === "BreadcrumbList");
     assert.equal(breadcrumb.itemListElement.at(-1).item, url);
+    assert.ok(html.includes('aria-current="page">' + breadcrumb.itemListElement.at(-1).name + '</span>'));
   }
 });
 

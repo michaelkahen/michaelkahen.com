@@ -12,7 +12,7 @@
     <title>Michael Kahen | Computer Engineer &amp; Software Developer</title>
     <meta
       name="description"
-      content="Explore Michael Kahen’s engineering projects, including Ninety Union commerce, Orders Process warehouse automation, and a RISC-V pipeline simulator."
+      content="Michael Kahen, a Stony Brook computer engineering graduate. Explore Ninety Union, Orders Process, a RISC-V pipeline simulator, and an ASCII ecosystem."
     />
     <meta name="author" content="Michael Kahen" />
     <meta
@@ -50,7 +50,7 @@
     />
     <meta
       property="og:description"
-      content="Explore Michael Kahen’s engineering projects, including Ninety Union commerce, Orders Process warehouse automation, and a RISC-V pipeline simulator."
+      content="Michael Kahen, a Stony Brook computer engineering graduate. Explore Ninety Union, Orders Process, a RISC-V pipeline simulator, and an ASCII ecosystem."
     />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://michaelkahen.com/" />
@@ -81,7 +81,7 @@
     />
     <meta
       name="twitter:description"
-      content="Explore Michael Kahen’s engineering projects, including Ninety Union commerce, Orders Process warehouse automation, and a RISC-V pipeline simulator."
+      content="Michael Kahen, a Stony Brook computer engineering graduate. Explore Ninety Union, Orders Process, a RISC-V pipeline simulator, and an ASCII ecosystem."
     />
     <meta
       name="twitter:image"
@@ -119,8 +119,8 @@
             "hasPart": [
               { "@id": "https://michaelkahen.com/projects/ninety-union/#case-study" },
               { "@id": "https://michaelkahen.com/projects/orders-process/#case-study" },
-              { "@id": "https://michaelkahen.com/projects/ascii-ecosystem/#software" },
-              { "@id": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/#software" },
+              { "@id": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/#project-article" },
+              { "@id": "https://michaelkahen.com/projects/ascii-ecosystem/#project-article" },
               { "@id": "https://michaelkahen.com/#resume-document" }
             ]
           },
@@ -146,6 +146,8 @@
             "knowsAbout": [
               "Computer Engineering",
               "Software Development",
+              "E-commerce",
+              "Warehouse Automation",
               "RISC-V",
               "Computer Architecture",
               "JavaScript",
@@ -158,26 +160,6 @@
               "https://github.com/michaelkahen",
               "https://www.linkedin.com/in/michaelkahen/"
             ]
-          },
-          {
-            "@type": "SoftwareSourceCode",
-            "@id": "https://michaelkahen.com/projects/ascii-ecosystem/#software",
-            "name": "Biosphere Unit",
-            "description": "I built a real-time autonomous ASCII ecosystem with procedural terrain, evolving wildlife, weather, resources, and population telemetry.",
-            "url": "https://michaelkahen.com/projects/ascii-ecosystem/",
-            "codeRepository": "https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/ecosystem.js",
-            "programmingLanguage": "JavaScript",
-            "author": { "@id": "https://michaelkahen.com/#michael-kahen" }
-          },
-          {
-            "@type": "SoftwareSourceCode",
-            "@id": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/#software",
-            "name": "RISC-V Pipeline Lab",
-            "description": "I built an interactive cycle-level RV32I CPU debugger with editable assembly, pipeline hazards, branch prediction, cache timing, and differential verification.",
-            "url": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/",
-            "codeRepository": "https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/cpu.js",
-            "programmingLanguage": "JavaScript",
-            "author": { "@id": "https://michaelkahen.com/#michael-kahen" }
           },
           {
             "@type": "DigitalDocument",
@@ -195,7 +177,7 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261204" />
+    <link rel="stylesheet" href="assets/css/site.css?v=20261204-2" />
     <script defer src="assets/js/site.js?v=20260907"></script>
   </head>
   <body>
@@ -738,14 +720,12 @@
               computer architecture, and autonomous simulation.</p>
             <div class="portfolio-overview__grid">
               <article>
-                <h3><a href="/projects/ninety-union/">Ninety Union</a></h3>
-                <p>Live storefront, commerce Admin, creator portal, and Squarespace migration.</p>
-                <a href="/projects/ninety-union/">Read the case study →</a>
+                <h3><a href="/projects/ninety-union/">Ninety Union e-commerce platform</a></h3>
+                <p>Built a Next.js storefront, Medusa commerce backend, and creator portal. Migrated 9,445 product variants from Squarespace.</p>
               </article>
               <article>
-                <h3><a href="/projects/orders-process/">Orders Process</a></h3>
-                <p>Warehouse pick-sheet generation and scanner verification for shoes and shipping labels.</p>
-                <a href="/projects/orders-process/">Read the case study →</a>
+                <h3><a href="/projects/orders-process/">Orders Process warehouse automation</a></h3>
+                <p>Built a Python and Supabase tool that turns order exports into warehouse pick sheets and verifies shoe UPCs and shipping labels.</p>
               </article>
               <article>
                 <h3><a href="/projects/risc-v-pipeline-simulator/">RISC-V pipeline simulator</a></h3>
@@ -812,9 +792,8 @@
                   aria-controls="ninety-union-project-detail"
                   aria-pressed="true"
                 >
-                  <span class="project-slot__icon project-slot__icon--storefront">
-                    <img src="assets/images/ninety-union-storefront.webp" alt="" width="1152" height="720" loading="lazy" decoding="async" />
-                    <span aria-hidden="true">01</span>
+                  <span class="project-slot__icon project-slot__icon--text" aria-hidden="true">
+                    NU<span>01</span>
                   </span>
                   <span class="project-slot__copy">
                     <strong>Ninety Union</strong>
@@ -905,15 +884,7 @@
                 </div>
               </aside>
 
-              <article class="project-detail" id="ninety-union-project-detail" data-project-detail="ninety-union" aria-labelledby="ninety-union-project-title">
-                <div class="project-detail__visual">
-                  <div class="project-detail__screen project-detail__screen--storefront">
-                    <img src="assets/images/ninety-union-storefront.webp" alt="Ninety Union storefront homepage" width="1152" height="720" loading="lazy" decoding="async" />
-                  </div>
-                  <div class="project-detail__telemetry">
-                    <span><i class="status-light status-light--green"></i> LIVE STOREFRONT</span>
-                  </div>
-                </div>
+              <article class="project-detail project-detail--text" id="ninety-union-project-detail" data-project-detail="ninety-union" aria-labelledby="ninety-union-project-title">
                 <div class="project-detail__content">
                   <p class="section-label">LIVE E-COMMERCE PLATFORM</p>
                   <h2 id="ninety-union-project-title">Ninety Union</h2>

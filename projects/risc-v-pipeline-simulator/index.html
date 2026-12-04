@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>RISC-V Pipeline Simulator | Michael Kahen</title>
-  <meta name="description" content="Step through RV32I assembly in a five-stage RISC-V pipeline simulator. Learn forwarding, load-use hazards, branch prediction, and cache timing with Michael Kahen." />
+  <title>Interactive RISC-V Pipeline Simulator | Michael Kahen</title>
+  <meta name="description" content="Write and step through RV32I assembly in Michael Kahen’s browser simulator. Inspect a five-stage pipeline, forwarding, branch prediction, and cache timing." />
   <meta name="author" content="Michael Kahen" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#171a18" />
@@ -12,10 +12,10 @@
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/assets/icons/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/assets/css/project.css?v=20261008" />
+  <link rel="stylesheet" href="/assets/css/project.css?v=20261204-2" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="RISC-V Pipeline Simulator | Michael Kahen" />
-  <meta property="og:description" content="Step through RV32I assembly in a five-stage RISC-V pipeline simulator. Learn forwarding, load-use hazards, branch prediction, and cache timing with Michael Kahen." />
+  <meta property="og:title" content="Interactive RISC-V Pipeline Simulator | Michael Kahen" />
+  <meta property="og:description" content="Write and step through RV32I assembly in Michael Kahen’s browser simulator. Inspect a five-stage pipeline, forwarding, branch prediction, and cache timing." />
   <meta property="og:url" content="https://michaelkahen.com/projects/risc-v-pipeline-simulator/" />
   <meta property="og:site_name" content="Michael Kahen" />
   <meta property="og:locale" content="en_US" />
@@ -25,10 +25,10 @@
   <meta property="og:image:alt" content="Michael Kahen — Computer Engineer and Software Developer" />
   <meta property="article:author" content="https://michaelkahen.com/" />
   <meta property="article:published_time" content="2026-10-08T00:00:00-04:00" />
-  <meta property="article:modified_time" content="2026-10-08T00:00:00-04:00" />
+  <meta property="article:modified_time" content="2026-12-04T00:00:00-05:00" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="RISC-V Pipeline Simulator | Michael Kahen" />
-  <meta name="twitter:description" content="Step through RV32I assembly in a five-stage RISC-V pipeline simulator. Learn forwarding, load-use hazards, branch prediction, and cache timing with Michael Kahen." />
+  <meta name="twitter:title" content="Interactive RISC-V Pipeline Simulator | Michael Kahen" />
+  <meta name="twitter:description" content="Write and step through RV32I assembly in Michael Kahen’s browser simulator. Inspect a five-stage pipeline, forwarding, branch prediction, and cache timing." />
   <meta name="twitter:image" content="https://michaelkahen.com/assets/images/michael-kahen-social-card.png" />
   <meta name="twitter:image:alt" content="Michael Kahen — Computer Engineer and Software Developer" />
   <script type="application/ld+json">
@@ -36,14 +36,17 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "TechArticle",
-      "@id": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/#guide",
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/#project-article",
       "url": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/",
       "headline": "RISC-V pipeline simulator",
-      "description": "Step through RV32I assembly in a five-stage RISC-V pipeline simulator. Learn forwarding, load-use hazards, branch prediction, and cache timing with Michael Kahen.",
+      "description": "Write and step through RV32I assembly in Michael Kahen’s browser simulator. Inspect a five-stage pipeline, forwarding, branch prediction, and cache timing.",
       "inLanguage": "en-US",
       "datePublished": "2026-10-08T00:00:00-04:00",
-      "dateModified": "2026-10-08T00:00:00-04:00",
+      "dateModified": "2026-12-04T00:00:00-05:00",
       "mainEntityOfPage": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/",
       "author": {
         "@id": "https://michaelkahen.com/#michael-kahen"
@@ -53,7 +56,8 @@
       },
       "about": {
         "@id": "https://michaelkahen.com/projects/risc-v-pipeline-simulator/#software"
-      }
+      },
+      "image": "https://michaelkahen.com/assets/icons/cpu-core.svg"
     },
     {
       "@type": "SoftwareSourceCode",
@@ -84,7 +88,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Michael Kahen",
+          "name": "Home",
           "item": "https://michaelkahen.com/"
         },
         {
@@ -106,13 +110,13 @@
     <nav aria-label="Portfolio navigation"><a href="/#projects">Projects</a><a href="/#resume">Resume</a><a href="/#contact">Contact</a></nav>
   </header>
   <main id="guide" tabindex="-1">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">RISC-V Pipeline Lab</span></nav>
-    <article>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">RISC-V pipeline simulator</span></nav>
+    <article id="project-article">
       <header class="guide-intro">
         <div><p class="eyebrow">RISC-V Pipeline Lab · PROJECT GUIDE</p>
           <h1>RISC-V pipeline simulator</h1>
           <p class="guide-lede">I built RISC-V Pipeline Lab to make CPU execution visible. Write RV32I assembly, step through a five-stage pipeline, and inspect forwarding, stalls, branch prediction, cache timing, registers, and memory in the browser.</p>
-          <p class="guide-meta">By <a href="/">Michael Kahen</a> · <time datetime="2026-10-08">October 8, 2026</time></p>
+          <p class="guide-meta">By <a href="/" rel="author">Michael Kahen</a> · <time datetime="2026-10-08">October 8, 2026</time></p>
         </div>
         <img class="guide-art" src="/assets/icons/cpu-core.svg" width="320" height="240" alt="" />
       </header>
@@ -186,7 +190,7 @@ halt</code></pre>
   <h2 id="limits-title">Scope and limitations</h2>
   <p>This is an educational browser model for supported RV32I integer instructions. Memory operations use the word instructions <code>lw</code> and <code>sw</code>. The lab provides 4 KiB of data memory and checks word alignment and memory bounds. It is not a complete operating-system environment: the lab does not model privileged execution, virtual memory, a full peripheral system, or every RISC-V extension. The <code>halt</code> pseudo-instruction ends the sample programs.</p>
 </section></div>
-      <aside class="related" aria-labelledby="related-title"><h2 id="related-title">More of my work</h2><p><a href="/projects/ascii-ecosystem/">ASCII ecosystem simulation</a> · <a href="/#projects">All projects</a></p><p>I'm a computer engineer and Stony Brook University Class of 2025 graduate. <a href="/#resume">View my resume</a> or <a href="mailto:michael@michaelkahen.com">email me about a role or project</a>.</p></aside>
+      <aside class="related" aria-labelledby="related-title"><h2 id="related-title">More of my work</h2><p><a href="/projects/ascii-ecosystem/">ASCII ecosystem simulation</a> · <a href="/projects/ninety-union/">Ninety Union e-commerce platform</a> · <a href="/#projects">All projects</a></p><p>I'm a computer engineer and Stony Brook University Class of 2025 graduate. <a href="/#resume">View my resume</a> or <a href="mailto:michael@michaelkahen.com">email me about a role or project</a>.</p></aside>
     </article>
   </main>
   <footer class="project-footer"><a href="/">Michael Kahen</a><a href="https://github.com/michaelkahen">GitHub</a><a href="https://www.linkedin.com/in/michaelkahen/">LinkedIn</a></footer>

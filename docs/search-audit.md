@@ -1,5 +1,24 @@
 # Michael Kahen portfolio search audit
 
+## December 4, 2026 update
+
+The portfolio has five canonical HTML pages. The homepage links directly to
+all four project pages, and each project page links to related work through
+ordinary HTML links. Each page has a distinct title and search description,
+matching share metadata, and a self-referencing canonical.
+
+The homepage profile links to the four project articles in its structured
+data. The project pages use the same author identity, and their breadcrumb
+labels match the visible navigation. Article modification dates match the
+sitemap. The Ninety Union case study shares the portfolio’s standard social
+card.
+
+Live HTTP checks confirmed the existing apex redirects, a true 404 for a
+missing path, and a sitemap listing the five canonical routes. The search
+performance numbers below are the October baseline.
+
+## October 8, 2026 audit
+
 The homepage is indexed and crawlable, but search discovery is limited. Give
 people searching for the projects useful landing pages, strengthen the visible
 profile, and build relevant links to the work. The October 8, 2026 changes add

@@ -114,8 +114,7 @@ For the October 2026 search baseline and deployment checks, see
 │   │   ├── project-assembler.svg
 │   │   └── resume-archive.svg
 │   ├── images/
-│   │   ├── michael-kahen-social-card.png
-│   │   └── ninety-union-storefront.webp
+│   │   └── michael-kahen-social-card.png
 │   └── js/
 │       ├── cpu.js
 │       ├── ecosystem.js
