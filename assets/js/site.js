@@ -1,8 +1,5 @@
 (() => {
 	const shell = document.getElementById("site-shell");
-	const factoryMap = document.getElementById("factory-map");
-	const altModeButton = document.getElementById("alt-mode-button");
-	const motionButton = document.getElementById("motion-button");
 	const copyEmailButton = document.getElementById("copy-email-button");
 	const toast = document.getElementById("site-toast");
 	const routeAnnouncer = document.getElementById("route-announcer");
@@ -10,20 +7,13 @@
 	const navigationLinks = Array.from(
 		document.querySelectorAll("[data-nav-route]"),
 	);
-	const machines = Array.from(document.querySelectorAll("[data-machine]"));
 	const index = document.querySelector(".index");
 	const indexSections = new Set(["home", "projects", "contact", "resume"]);
-	let factoryStyles;
 	const routes = {
 		home: {
 			title: "Michael Kahen | Computer Engineer & Software Developer",
 			announcement: "Portfolio",
 			navigationRoute: "home",
-		},
-		factory: {
-			title: "Factory | Michael Kahen",
-			announcement: "Factory floor",
-			navigationRoute: "factory",
 		},
 		projects: {
 			title: "Projects | Michael Kahen",
@@ -75,7 +65,6 @@
 
 	let activeRoute = null;
 	let toastTimer = 0;
-	let altModeEnabled = readPreference("mk-alt-mode") === "enabled";
 	const motionPreference = window.matchMedia(
 		"(prefers-reduced-motion: reduce)",
 	);
@@ -109,25 +98,8 @@
 		return Object.hasOwn(routes, requestedRoute) ? requestedRoute : "home";
 	}
 
-	function setAltMode(enabled, announce) {
-		altModeEnabled = Boolean(enabled);
-		shell.classList.toggle("is-alt-mode", altModeEnabled);
-		altModeButton.setAttribute("aria-pressed", String(altModeEnabled));
-		altModeButton.querySelector(".utility-button__label").textContent =
-			altModeEnabled ? "ALT MODE ON" : "ALT MODE";
-		writePreference("mk-alt-mode", altModeEnabled ? "enabled" : "disabled");
-
-		if (announce) {
-			showToast(altModeEnabled ? "Alt mode enabled" : "Alt mode disabled");
-		}
-	}
-
 	function setMotionPaused(paused, announce) {
 		motionPaused = Boolean(paused);
-		shell.classList.toggle("is-motion-paused", motionPaused);
-		motionButton.setAttribute("aria-pressed", String(motionPaused));
-		motionButton.querySelector(".utility-button__label").textContent =
-			motionPaused ? "MOTION OFF" : "MOTION ON";
 		if (window.ECOSYSTEM) {
 			window.ECOSYSTEM.setPaused(motionPaused);
 		}
@@ -136,7 +108,7 @@
 			motionChoice = motionPaused ? "paused" : "running";
 			writePreference("mk-motion", motionChoice);
 			showToast(
-				motionPaused ? "Ambient motion paused" : "Ambient motion resumed",
+				motionPaused ? "Simulation paused" : "Simulation resumed",
 			);
 		}
 	}
@@ -202,16 +174,6 @@
 			view.hidden = indexSections.has(viewRoute) ? index.hidden : viewRoute !== route;
 		});
 
-		if (route === "factory" && !factoryStyles) {
-			factoryStyles = loadStylesheet(shell.dataset.factoryStyle)
-				.then(() => nextView.classList.add("ready"))
-				.catch(() => {
-					factoryStyles = null;
-					showToast("Unable to load the factory view");
-					window.location.hash = "home";
-				});
-		}
-
 		activeRoute = route;
 		shell.dataset.route = route;
 		document.title = routes[route].title;
@@ -220,8 +182,7 @@
 			nextView.scrollIntoView({ block: "start" });
 		}
 
-		const ready = route === "factory" ? factoryStyles :
-			featureModules[route] && loadFeatureModule(route);
+		const ready = featureModules[route] && loadFeatureModule(route);
 
 		if (moveFocus) {
 			// Lazy views hide their headings until the stylesheet has loaded.
@@ -357,21 +318,6 @@
 		return loadPromise;
 	}
 
-	function setFactoryRoute(machineName) {
-		factoryMap.dataset.activeMachine = machineName || "";
-	}
-
-	function machineLostFocus(machine) {
-		window.requestAnimationFrame(() => {
-			if (
-				!machine.matches(":hover") &&
-				!machine.contains(document.activeElement)
-			) {
-				setFactoryRoute("");
-			}
-		});
-	}
-
 	function copyEmailAddress() {
 		const email = copyEmailButton.dataset.email;
 		const fallbackCopy = () => {
@@ -407,30 +353,6 @@
 		showToast(fallbackCopy() ? "Email address copied" : email);
 	}
 
-	machines.forEach((machine) => {
-		const machineName = machine.dataset.machine;
-		machine.addEventListener("pointerenter", () => {
-			setFactoryRoute(machineName);
-		});
-		machine.addEventListener("pointerleave", () => {
-			machineLostFocus(machine);
-		});
-		machine.addEventListener("focus", () => {
-			setFactoryRoute(machineName);
-		});
-		machine.addEventListener("blur", () => {
-			machineLostFocus(machine);
-		});
-	});
-
-	altModeButton.addEventListener("click", () => {
-		setAltMode(!altModeEnabled, true);
-	});
-
-	motionButton.addEventListener("click", () => {
-		setMotionPaused(!motionPaused, true);
-	});
-
 	copyEmailButton.addEventListener("click", copyEmailAddress);
 
 	document.addEventListener("keydown", (event) => {
@@ -441,14 +363,6 @@
 				["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName));
 
 		if (event.key === "Escape") {
-			const focusedMachine =
-				target instanceof Element && target.closest(".machine");
-			if (focusedMachine) {
-				focusedMachine.blur();
-				setFactoryRoute("");
-				return;
-			}
-
 			if (!targetIsEditable && activeRoute !== "home") {
 				event.preventDefault();
 				window.location.hash = ["ecosystem", "cpu"].includes(activeRoute)
@@ -462,10 +376,7 @@
 			return;
 		}
 
-		if (event.key.toLowerCase() === "a") {
-			event.preventDefault();
-			setAltMode(!altModeEnabled, true);
-		} else if (event.key.toLowerCase() === "m") {
+		if (activeRoute === "ecosystem" && event.key.toLowerCase() === "m") {
 			event.preventDefault();
 			setMotionPaused(!motionPaused, true);
 		}
@@ -484,7 +395,6 @@
 	});
 
 	document.addEventListener("visibilitychange", () => {
-		shell.classList.toggle("is-background", document.hidden);
 		for (const [route, feature] of Object.entries(featureModules)) {
 			const api = window[feature.apiName];
 			if (api) api.setActive(featureShouldBeActive(route));
@@ -495,7 +405,6 @@
 		revealView(routeFromHash(), true);
 	});
 
-	setAltMode(altModeEnabled, false);
 	setMotionPaused(motionPaused, false);
 	revealView(routeFromHash(), false);
 })();

@@ -63,7 +63,6 @@ function boot({
 		"contact",
 		"cpu",
 		"ecosystem",
-		"factory",
 	].map((route) => {
 		const view = get(route);
 		view.dataset.view = route;
@@ -121,9 +120,12 @@ function boot({
 	return { get, document, window, storage, preference, featureCalls, links };
 }
 
-test("reduced motion pauses the interface and demo without disabling its controls", () => {
+function toggleMotion(app) {
+	app.document.emit("keydown", { altKey: true, key: "m", preventDefault() {} });
+}
+
+test("reduced motion starts the ecosystem paused", () => {
 	const app = boot({ reduced: true, hash: "#ecosystem" });
-	assert.equal(app.get("motion-button").attributes.get("aria-pressed"), "true");
 	assert.deepEqual(app.featureCalls, [
 		["paused", true],
 		["active", true],
@@ -131,30 +133,30 @@ test("reduced motion pauses the interface and demo without disabling its control
 	assert.equal(app.get("ecosystem").hidden, false);
 });
 
-test("explicit motion choice overrides the system and is persisted", () => {
-	const app = boot({ reduced: true, storedMotion: "running" });
-	assert.equal(
-		app.get("motion-button").attributes.get("aria-pressed"),
-		"false",
-	);
-	app.get("motion-button").emit("click");
+test("explicit ecosystem motion choice overrides the system and is persisted", () => {
+	const app = boot({ reduced: true, storedMotion: "running", hash: "#ecosystem" });
+	assert.deepEqual(app.featureCalls[0], ["paused", false]);
+	toggleMotion(app);
 	assert.equal(app.storage.get("mk-motion"), "paused");
 	app.preference.matches = false;
 	app.preference.emit("change");
-	assert.equal(app.get("motion-button").attributes.get("aria-pressed"), "true");
+	assert.deepEqual(app.featureCalls.at(-1), ["paused", true]);
 });
 
 test("system motion changes are followed until the visitor makes a choice", () => {
 	const app = boot();
 	app.preference.matches = true;
 	app.preference.emit("change");
-	assert.equal(app.get("motion-button").attributes.get("aria-pressed"), "true");
+	assert.deepEqual(app.featureCalls.at(-1), ["paused", true]);
 	assert.equal(app.storage.has("mk-motion"), false);
 });
 
-test("blocked browser storage does not break routing or display controls", () => {
-	const app = boot({ blockedStorage: true, hash: "#contact" });
-	app.get("motion-button").emit("click");
+test("blocked browser storage does not break routing or motion preferences", () => {
+	const app = boot({ blockedStorage: true, hash: "#ecosystem" });
+	toggleMotion(app);
+	assert.deepEqual(app.featureCalls.at(-1), ["paused", true]);
+	app.window.location.hash = "#contact";
+	app.window.emit("hashchange");
 	assert.equal(app.get("contact").hidden, false);
 	assert.equal(app.document.title, "Contact | Michael Kahen");
 });

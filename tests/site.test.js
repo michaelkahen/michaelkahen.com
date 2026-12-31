@@ -36,11 +36,11 @@ test("the critical path loads only the shared stylesheet and boot controller", (
 		.map((tag) => attribute(tag, "src"))
 		.filter(Boolean);
 
-	assert.deepEqual(stylesheetUrls, ["assets/css/site.css?v=20261231"]);
-	assert.deepEqual(scriptUrls, ["assets/js/site.js?v=20261231"]);
+	assert.deepEqual(stylesheetUrls, ["assets/css/site.css?v=20261231-2"]);
+	assert.deepEqual(scriptUrls, ["assets/js/site.js?v=20261231-2"]);
 	assert.match(
 		tags("script").find(
-			(tag) => attribute(tag, "src") === "assets/js/site.js?v=20261231",
+			(tag) => attribute(tag, "src") === "assets/js/site.js?v=20261231-2",
 		),
 		/\sdefer(?:\s|>)/i,
 	);
@@ -114,7 +114,6 @@ test("heavy feature assets are declared as lazy route entry points", () => {
 	);
 
 	assert.ok(shell, "site shell is present");
-	assert.equal(attribute(shell, "data-factory-style"), "assets/css/factory.css?v=20261231");
 	assert.equal(
 		attribute(shell, "data-cpu-script"),
 		"assets/js/cpu.js?v=20260907",
@@ -195,4 +194,11 @@ test("new-tab links prevent opener access", () => {
 			assert.ok(rel.includes("noopener"), attribute(anchor, "href"));
 		}
 	});
+});
+
+test("engineering notes stay text-only and the index has no alternate factory view", () => {
+	const projects = html.match(/<section class="portfolio-overview"[\s\S]*?<\/section>/)[0];
+	assert.equal((projects.match(/<details class="specs">/g) || []).length, 4);
+	assert.doesNotMatch(projects, /<(?:img|picture|svg)\b/);
+	assert.doesNotMatch(html + siteScript + motionStyles, /factory/i);
 });

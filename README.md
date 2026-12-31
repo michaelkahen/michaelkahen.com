@@ -5,15 +5,11 @@ a lavender palette. Each project has a permanent page. The expandable
 engineering notes keep project summaries, technical details and direct demo
 links on the homepage.
 
-The original [factory map](https://michaelkahen.com/#factory) is available
-from the footer. Its illustrations, alternate labels and motion settings
-remain interactive. The factory stylesheet loads on demand.
-
 ## Experience
 
 I built the portfolio around my work as a computer engineer and Stony Brook
 University Class of 2025 graduate. The [live portfolio](https://michaelkahen.com/)
-uses hash-based views for its factory interface and interactive demos.
+uses hash-based views for its interactive demos.
 Each project has a permanent guide or case study.
 
 - [Ninety Union](https://michaelkahen.com/projects/ninety-union/) covers the live
@@ -31,7 +27,7 @@ The guides and case studies are readable without JavaScript.
 
 I designed the interface for keyboard, pointer, and touch use. It includes
 focus management, live announcements, semantic controls, responsive layouts,
-and a global motion control.
+and support for reduced motion.
 
 ## Architecture
 
@@ -39,7 +35,6 @@ I intentionally keep the production site self-contained:
 
 - `index.html` defines the site's semantic structure.
 - `assets/css/site.css` styles the index and shared demo controls.
-- `assets/css/factory.css` styles the optional factory view.
 - `assets/js/site.js` manages routing, focus, navigation state, display
   preferences, and interactions.
 - `assets/icons/` contains the original SVG artwork and site identity.
@@ -53,8 +48,8 @@ I intentionally keep the production site self-contained:
 
 I keep the initial loading path small and defer nonessential resources until
 they are needed. I also stop inactive animation loops, avoid unnecessary DOM
-updates, lazy-load noncritical imagery, and provide a global control for pausing
-ambient motion.
+updates, lazy-load noncritical imagery, and respect the system motion
+preference in the ecosystem demo.
 
 The site does not require a component framework, analytics bundle, external
 font, or other third-party runtime dependency. Every image declares intrinsic
@@ -93,7 +88,6 @@ For the October 2026 search baseline and deployment checks, see
 │   ├── css/
 │   │   ├── cpu.css
 │   │   ├── ecosystem.css
-│   │   ├── factory.css
 │   │   ├── project.css
 │   │   └── site.css
 │   ├── documents/
@@ -101,22 +95,13 @@ For the October 2026 search baseline and deployment checks, see
 │   │   └── README.md
 │   ├── icons/
 │   │   ├── apple-touch-icon.png
-│   │   ├── biosphere-module.svg
-│   │   ├── commerce-dispatch.svg
 │   │   ├── computer.svg
-│   │   ├── contact-radar.svg
-│   │   ├── cpu-core.svg
 │   │   ├── favicon-48x48.png
 │   │   ├── favicon.ico
 │   │   ├── favicon.svg
-│   │   ├── github-uplink.svg
 │   │   ├── icon-192.png
 │   │   ├── icon-512.png
-│   │   ├── linkedin-relay.svg
-│   │   ├── maskable-512.png
-│   │   ├── order-verification.svg
-│   │   ├── project-assembler.svg
-│   │   └── resume-archive.svg
+│   │   └── maskable-512.png
 │   ├── images/
 │   │   ├── ascii-ecosystem-social-card.png
 │   │   ├── michael-kahen-social-card.png
@@ -143,7 +128,4 @@ For the October 2026 search baseline and deployment checks, see
     └── site.test.js
 ```
 
-I created all production artwork specifically for this portfolio. My factory
-theme is an independent visual interpretation, and I do not include or
-redistribute third-party sprites, textures, fonts, audio, logos, or other game
-assets.
+I created all production artwork specifically for this portfolio.

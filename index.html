@@ -178,8 +178,8 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261231" />
-    <script defer src="assets/js/site.js?v=20261231"></script>
+    <link rel="stylesheet" href="assets/css/site.css?v=20261231-2" />
+    <script defer src="assets/js/site.js?v=20261231-2"></script>
   </head>
   <body>
     <a class="skip-link" href="#site-content">Skip to content</a>
@@ -188,7 +188,6 @@
       class="site-shell"
       id="site-shell"
       data-route="home"
-      data-factory-style="assets/css/factory.css?v=20261231"
       data-ecosystem-script="assets/js/ecosystem.js?v=20260907"
       data-ecosystem-style="assets/css/ecosystem.css?v=20261231"
       data-cpu-script="assets/js/cpu.js?v=20260907"
@@ -245,7 +244,6 @@
                 <p>Built a Next.js storefront, Medusa commerce backend, and creator portal. Migrated 9,445 product variants from Squarespace.</p>
                 <details class="specs">
                   <summary>Technical details</summary>
-                  <img src="assets/icons/commerce-dispatch.svg" alt="Factory dispatch station scanning a shipping carton on a conveyor" width="320" height="240" loading="lazy" decoding="async" />
                   <p>I built and launched a multi-brand footwear store with a commerce Admin and creator portal.</p>
                   <dl>
                     <div><dt>Storefront</dt><dd>Catalog search, customer accounts, and Stripe checkout</dd></div>
@@ -264,7 +262,6 @@
                 <p>Built a Python and Supabase tool that turns order exports into warehouse pick sheets and verifies shoe UPCs and shipping labels.</p>
                 <details class="specs">
                   <summary>Technical details</summary>
-                  <img src="assets/icons/order-verification.svg" alt="Warehouse verification station with a printed pick sheet and handheld barcode scanner" width="320" height="240" loading="lazy" decoding="async" />
                   <p>I automated pick-sheet preparation and built a barcode workflow to verify each shipment.</p>
                   <dl>
                     <div><dt>Inputs</dt><dd>Pavo orders, OMS UPC catalog, and tracking CSVs</dd></div>
@@ -282,7 +279,6 @@
                 <p>Watch autonomous wildlife seek food, hunt, reproduce, and inherit traits in a procedural world. My Biosphere Unit combines fixed-step agent behavior with responsive Canvas 2D rendering.</p>
                 <details class="specs">
                   <summary>Technical details</summary>
-                  <img src="assets/icons/biosphere-module.svg" alt="Biosphere ecosystem module with illuminated habitat telemetry" width="320" height="240" loading="lazy" decoding="async" />
                   <p>I built a real-time autonomous ASCII ecosystem with procedural terrain, evolving wildlife, weather, resources, and live population telemetry.</p>
                   <dl>
                     <div><dt>Simulation</dt><dd>Fixed-step agents with energy, aging, reproduction, inheritance, and mutation</dd></div>
@@ -303,7 +299,6 @@
                 <p>Write RV32I assembly and step through a five-stage CPU pipeline. My RISC-V Pipeline Lab exposes forwarding, load-use stalls, branch prediction, data-cache timing, and register changes.</p>
                 <details class="specs">
                   <summary>Technical details</summary>
-                  <img src="assets/icons/cpu-core.svg" alt="RISC-V processor core with five illuminated pipeline stages" width="320" height="240" loading="lazy" decoding="async" />
                   <p>I built an interactive cycle-level CPU debugger with editable assembly, visible hazards, branch prediction, cache timing, and differential verification.</p>
                   <dl>
                     <div><dt>Pipeline</dt><dd>IF / ID / EX / MEM / WB with forwarding, stalls, and flushes</dd></div>
@@ -343,495 +338,16 @@
             <h2 id="resume-title">My Resume</h2>
             <p>My resume is ready as a PDF. Open it in a new tab or download a copy for later.</p>
             <div class="links">
-              <a href="assets/documents/Michael_Kahen_Resume.pdf?v=20261112" target="_blank" rel="noopener noreferrer" class="document-slot" title="Michael_Kahen_Resume.pdf">View my resume <span aria-hidden="true">↗</span></a>
+              <a href="assets/documents/Michael_Kahen_Resume.pdf?v=20261112" target="_blank" rel="noopener noreferrer" class="document-slot" title="TARGET: /assets/documents/Michael_Kahen_Resume.pdf?v=20261112">View my resume <span aria-hidden="true">↗</span></a>
               <a href="assets/documents/Michael_Kahen_Resume.pdf?v=20261112" download="Michael_Kahen_Resume.pdf">Download PDF ↓</a>
             </div>
-            <p class="alt-data">TARGET: /assets/documents/Michael_Kahen_Resume.pdf?v=20261112</p>
           </section>
 
           <footer class="foot">
             <a href="#home" data-nav-route="home">Back to top ↑</a>
-            <a class="js-only" href="#factory">Factory view</a>
           </footer>
-          <noscript><p>JavaScript is required for the CPU lab, the ecosystem and the factory view. All project guides are readable without it.</p></noscript>
+          <noscript><p>JavaScript is required for the CPU lab and the ecosystem. All project guides are readable without it.</p></noscript>
         </div>
-
-        <section id="factory" data-view="factory" aria-labelledby="factory-title" hidden>
-          <div class="factory-bar">
-            <a href="#home">← Portfolio</a>
-            <button type="button" id="alt-mode-button" aria-pressed="false" aria-keyshortcuts="Alt+A" title="Toggle alternate technical labels"><span class="utility-button__label">ALT MODE</span></button>
-            <button type="button" id="motion-button" aria-pressed="false" aria-keyshortcuts="Alt+M" title="Toggle ambient motion"><span class="utility-button__label">MOTION ON</span></button>
-          </div>
-          <div class="factory-stage">
-            <nav
-              class="factory-map"
-              id="factory-map"
-              aria-label="Portfolio factory floor"
-              data-active-machine=""
-            >
-              <div class="factory-map__tiles" aria-hidden="true"></div>
-              <div class="factory-map__vignette" aria-hidden="true"></div>
-
-              <svg
-                class="logistics-network"
-                viewBox="0 0 1200 675"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <defs>
-                  <filter
-                    id="route-glow"
-                    x="-30%"
-                    y="-30%"
-                    width="160%"
-                    height="160%"
-                  >
-                    <feGaussianBlur stdDeviation="2.5" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
-
-                <g class="route route--projects">
-                  <path class="belt-shadow" d="M500 350H408V286H286" />
-                  <path class="belt-frame" d="M500 350H408V286H286" />
-                  <path class="belt-rail" d="M500 350H408V286H286" />
-                  <path class="belt-bed" d="M500 350H408V286H286" />
-                  <path class="belt-treads" d="M500 350H408V286H286" />
-                  <g class="drive-node" transform="translate(408 350)">
-                    <circle class="drive-node__housing" r="19" />
-                    <circle class="drive-node__rim" r="14" />
-                    <path
-                      class="drive-node__rotor"
-                      d="M0-10V10M-10 0H10M-7-7L7 7M7-7L-7 7"
-                    />
-                    <circle class="drive-node__core" r="5" />
-                  </g>
-                  <g class="drive-node" transform="translate(408 286)">
-                    <circle class="drive-node__housing" r="19" />
-                    <circle class="drive-node__rim" r="14" />
-                    <path
-                      class="drive-node__rotor"
-                      d="M0-10V10M-10 0H10M-7-7L7 7M7-7L-7 7"
-                    />
-                    <circle class="drive-node__core" r="5" />
-                  </g>
-                  <g class="belt-coupler" transform="translate(500 350)">
-                    <rect x="-7" y="-22" width="14" height="44" rx="2" />
-                    <path d="M-7-13H7M-7 13H7" />
-                    <circle cx="0" cy="-17" r="2" />
-                    <circle cx="0" cy="17" r="2" />
-                  </g>
-                  <g class="belt-coupler" transform="translate(286 286)">
-                    <rect x="-7" y="-22" width="14" height="44" rx="2" />
-                    <path d="M-7-13H7M-7 13H7" />
-                    <circle cx="0" cy="-17" r="2" />
-                    <circle cx="0" cy="17" r="2" />
-                  </g>
-                </g>
-                <g class="route route--resume">
-                  <path class="belt-shadow" d="M700 334H794V246H900" />
-                  <path class="belt-frame" d="M700 334H794V246H900" />
-                  <path class="belt-rail" d="M700 334H794V246H900" />
-                  <path class="belt-bed" d="M700 334H794V246H900" />
-                  <path class="belt-treads" d="M700 334H794V246H900" />
-                  <g class="drive-node" transform="translate(794 334)">
-                    <circle class="drive-node__housing" r="19" />
-                    <circle class="drive-node__rim" r="14" />
-                    <path
-                      class="drive-node__rotor"
-                      d="M0-10V10M-10 0H10M-7-7L7 7M7-7L-7 7"
-                    />
-                    <circle class="drive-node__core" r="5" />
-                  </g>
-                  <g class="drive-node" transform="translate(794 246)">
-                    <circle class="drive-node__housing" r="19" />
-                    <circle class="drive-node__rim" r="14" />
-                    <path
-                      class="drive-node__rotor"
-                      d="M0-10V10M-10 0H10M-7-7L7 7M7-7L-7 7"
-                    />
-                    <circle class="drive-node__core" r="5" />
-                  </g>
-                  <g class="belt-coupler" transform="translate(700 334)">
-                    <rect x="-7" y="-22" width="14" height="44" rx="2" />
-                    <path d="M-7-13H7M-7 13H7" />
-                    <circle cx="0" cy="-17" r="2" />
-                    <circle cx="0" cy="17" r="2" />
-                  </g>
-                  <g class="belt-coupler" transform="translate(900 246)">
-                    <rect x="-7" y="-22" width="14" height="44" rx="2" />
-                    <path d="M-7-13H7M-7 13H7" />
-                    <circle cx="0" cy="-17" r="2" />
-                    <circle cx="0" cy="17" r="2" />
-                  </g>
-                </g>
-                <g class="route route--github">
-                  <path class="belt-shadow" d="M520 398V467H322V515" />
-                  <path class="belt-frame" d="M520 398V467H322V515" />
-                  <path class="belt-rail" d="M520 398V467H322V515" />
-                  <path class="belt-bed" d="M520 398V467H322V515" />
-                  <path class="belt-treads" d="M520 398V467H322V515" />
-                  <g class="drive-node" transform="translate(520 467)">
-                    <circle class="drive-node__housing" r="19" />
-                    <circle class="drive-node__rim" r="14" />
-                    <path
-                      class="drive-node__rotor"
-                      d="M0-10V10M-10 0H10M-7-7L7 7M7-7L-7 7"
-                    />
-                    <circle class="drive-node__core" r="5" />
-                  </g>
-                  <g class="drive-node" transform="translate(322 467)">
-                    <circle class="drive-node__housing" r="19" />
-                    <circle class="drive-node__rim" r="14" />
-                    <path
-                      class="drive-node__rotor"
-                      d="M0-10V10M-10 0H10M-7-7L7 7M7-7L-7 7"
-                    />
-                    <circle class="drive-node__core" r="5" />
-                  </g>
-                  <g
-                    class="belt-coupler"
-                    transform="translate(520 398) rotate(90)"
-                  >
-                    <rect x="-7" y="-22" width="14" height="44" rx="2" />
-                    <path d="M-7-13H7M-7 13H7" />
-                    <circle cx="0" cy="-17" r="2" />
-                    <circle cx="0" cy="17" r="2" />
-                  </g>
-                  <g
-                    class="belt-coupler"
-                    transform="translate(322 515) rotate(90)"
-                  >
-                    <rect x="-7" y="-22" width="14" height="44" rx="2" />
-                    <path d="M-7-13H7M-7 13H7" />
-                    <circle cx="0" cy="-17" r="2" />
-                    <circle cx="0" cy="17" r="2" />
-                  </g>
-                </g>
-                <g class="route route--linkedin">
-                  <path class="belt-shadow" d="M680 398V467H864V515" />
-                  <path class="belt-frame" d="M680 398V467H864V515" />
-                  <path class="belt-rail" d="M680 398V467H864V515" />
-                  <path class="belt-bed" d="M680 398V467H864V515" />
-                  <path class="belt-treads" d="M680 398V467H864V515" />
-                  <g class="drive-node" transform="translate(680 467)">
-                    <circle class="drive-node__housing" r="19" />
-                    <circle class="drive-node__rim" r="14" />
-                    <path
-                      class="drive-node__rotor"
-                      d="M0-10V10M-10 0H10M-7-7L7 7M7-7L-7 7"
-                    />
-                    <circle class="drive-node__core" r="5" />
-                  </g>
-                  <g class="drive-node" transform="translate(864 467)">
-                    <circle class="drive-node__housing" r="19" />
-                    <circle class="drive-node__rim" r="14" />
-                    <path
-                      class="drive-node__rotor"
-                      d="M0-10V10M-10 0H10M-7-7L7 7M7-7L-7 7"
-                    />
-                    <circle class="drive-node__core" r="5" />
-                  </g>
-                  <g
-                    class="belt-coupler"
-                    transform="translate(680 398) rotate(90)"
-                  >
-                    <rect x="-7" y="-22" width="14" height="44" rx="2" />
-                    <path d="M-7-13H7M-7 13H7" />
-                    <circle cx="0" cy="-17" r="2" />
-                    <circle cx="0" cy="17" r="2" />
-                  </g>
-                  <g
-                    class="belt-coupler"
-                    transform="translate(864 515) rotate(90)"
-                  >
-                    <rect x="-7" y="-22" width="14" height="44" rx="2" />
-                    <path d="M-7-13H7M-7 13H7" />
-                    <circle cx="0" cy="-17" r="2" />
-                    <circle cx="0" cy="17" r="2" />
-                  </g>
-                </g>
-                <g class="route route--contact">
-                  <path class="belt-shadow" d="M600 286V178" />
-                  <path class="belt-frame" d="M600 286V178" />
-                  <path class="belt-rail" d="M600 286V178" />
-                  <path class="belt-bed" d="M600 286V178" />
-                  <path class="belt-treads" d="M600 286V178" />
-                  <g class="drive-node" transform="translate(600 215)">
-                    <circle class="drive-node__housing" r="19" />
-                    <circle class="drive-node__rim" r="14" />
-                    <path
-                      class="drive-node__rotor"
-                      d="M0-10V10M-10 0H10M-7-7L7 7M7-7L-7 7"
-                    />
-                    <circle class="drive-node__core" r="5" />
-                  </g>
-                  <g
-                    class="belt-coupler"
-                    transform="translate(600 286) rotate(90)"
-                  >
-                    <rect x="-7" y="-22" width="14" height="44" rx="2" />
-                    <path d="M-7-13H7M-7 13H7" />
-                    <circle cx="0" cy="-17" r="2" />
-                    <circle cx="0" cy="17" r="2" />
-                  </g>
-                  <g
-                    class="belt-coupler"
-                    transform="translate(600 178) rotate(90)"
-                  >
-                    <rect x="-7" y="-22" width="14" height="44" rx="2" />
-                    <path d="M-7-13H7M-7 13H7" />
-                    <circle cx="0" cy="-17" r="2" />
-                    <circle cx="0" cy="17" r="2" />
-                  </g>
-                </g>
-              </svg>
-
-              <div class="factory-pipe factory-pipe--left" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="factory-pipe factory-pipe--right" aria-hidden="true">
-                <span></span><span></span>
-              </div>
-              <div class="floor-mark floor-mark--north" aria-hidden="true">
-                N-04
-              </div>
-              <div class="floor-mark floor-mark--south" aria-hidden="true">
-                S-17
-              </div>
-
-              <section class="identity-hub" aria-label="About Michael Kahen">
-                <span class="identity-hub__eyebrow">ENGINEER PROFILE</span>
-                <h2 id="factory-title">MICHAEL KAHEN</h2>
-                <p>COMPUTER ENGINEER</p>
-                <p class="identity-hub__education">
-                  STONY BROOK UNIVERSITY
-                  <span>CLASS OF 2025</span>
-                </p>
-                <p class="identity-hub__intro">
-                  I build software, developer tools, and automations.
-                </p>
-                <div class="identity-hub__status">
-                  <span><i></i> CORE ONLINE</span>
-                  <span class="alt-data">ID: MK-2025-CE</span>
-                </div>
-              </section>
-
-              <a
-                class="machine machine--projects"
-                href="#projects"
-                data-machine="projects"
-                aria-describedby="machine-tip-projects"
-              >
-                <span class="machine__light" aria-hidden="true"></span>
-                <span class="machine__steam" aria-hidden="true"></span>
-                <img
-                  class="machine__art" loading="lazy" decoding="async"
-                  src="assets/icons/project-assembler.svg"
-                  alt=""
-                  width="320"
-                  height="240"
-                />
-                <span
-                  class="machine__motion machine__motion--assembler"
-                  aria-hidden="true"
-                >
-                  <i class="machine__gear"></i>
-                  <i class="machine__spark machine__spark--one"></i>
-                  <i class="machine__spark machine__spark--two"></i>
-                  <i class="machine__spark machine__spark--three"></i>
-                </span>
-                <span class="machine__plate">
-                  <strong>ASSEMBLY COMPLEX</strong>
-                  <small>PROJECTS</small>
-                </span>
-                <span class="machine__metadata alt-data"
-                  >UNIT A-01 // 4 RECIPES</span
-                >
-                <span
-                  class="machine-tooltip"
-                  id="machine-tip-projects"
-                  role="tooltip"
-                >
-                  Inspect and launch engineering projects
-                </span>
-              </a>
-
-              <a
-                class="machine machine--resume"
-                href="#resume"
-                data-machine="resume"
-                aria-describedby="machine-tip-resume"
-              >
-                <span class="machine__light" aria-hidden="true"></span>
-                <img
-                  class="machine__art" loading="lazy" decoding="async"
-                  src="assets/icons/resume-archive.svg"
-                  alt=""
-                  width="320"
-                  height="240"
-                />
-                <span
-                  class="machine__motion machine__motion--archive"
-                  aria-hidden="true"
-                >
-                  <i class="machine__archive-scan"></i>
-                  <i class="machine__archive-dial"></i>
-                </span>
-                <span class="machine__plate">
-                  <strong>DOCUMENT ARCHIVE</strong>
-                  <small>RESUME</small>
-                </span>
-                <span class="machine__metadata alt-data"
-                  >VAULT R-25 // PDF READY</span
-                >
-                <span
-                  class="machine-tooltip"
-                  id="machine-tip-resume"
-                  role="tooltip"
-                >
-                  Open my available resume
-                </span>
-              </a>
-
-              <a
-                class="machine machine--github"
-                href="https://github.com/michaelkahen"
-                target="_blank"
-                rel="me noopener noreferrer"
-                data-machine="github"
-                aria-describedby="machine-tip-github"
-              >
-                <span class="machine__light" aria-hidden="true"></span>
-                <img
-                  class="machine__art" loading="lazy" decoding="async"
-                  src="assets/icons/github-uplink.svg"
-                  alt=""
-                  width="320"
-                  height="240"
-                />
-                <span
-                  class="machine__motion machine__motion--uplink"
-                  aria-hidden="true"
-                >
-                  <i class="machine__code-screen"></i>
-                  <i class="machine__uplink-ring"></i>
-                  <i class="machine__rack-lights"></i>
-                </span>
-                <span class="machine__plate">
-                  <strong>CODE UPLINK</strong>
-                  <small>GITHUB <span aria-hidden="true">↗</span></small>
-                </span>
-                <span class="machine__metadata alt-data"
-                  >REMOTE // MICHAELKAHEN</span
-                >
-                <span
-                  class="machine-tooltip"
-                  id="machine-tip-github"
-                  role="tooltip"
-                >
-                  Open my GitHub profile in a new tab
-                </span>
-              </a>
-
-              <a
-                class="machine machine--linkedin"
-                href="https://www.linkedin.com/in/michaelkahen/"
-                target="_blank"
-                rel="me noopener noreferrer"
-                data-machine="linkedin"
-                aria-describedby="machine-tip-linkedin"
-              >
-                <span class="machine__light" aria-hidden="true"></span>
-                <img
-                  class="machine__art" loading="lazy" decoding="async"
-                  src="assets/icons/linkedin-relay.svg"
-                  alt=""
-                  width="320"
-                  height="240"
-                />
-                <span
-                  class="machine__motion machine__motion--relay"
-                  aria-hidden="true"
-                >
-                  <i class="machine__network-wave"></i>
-                  <i class="machine__network-node"></i>
-                  <i class="machine__network-node"></i>
-                  <i class="machine__network-node"></i>
-                  <i class="machine__network-node"></i>
-                  <i class="machine__network-node"></i>
-                  <i class="machine__network-node"></i>
-                </span>
-                <span class="machine__plate">
-                  <strong>NETWORK RELAY</strong>
-                  <small>LINKEDIN <span aria-hidden="true">↗</span></small>
-                </span>
-                <span class="machine__metadata alt-data"
-                  >PROFESSIONAL NETWORK // LINKED</span
-                >
-                <span
-                  class="machine-tooltip"
-                  id="machine-tip-linkedin"
-                  role="tooltip"
-                >
-                  Open my LinkedIn profile in a new tab
-                </span>
-              </a>
-
-              <a
-                class="machine machine--contact"
-                href="#contact"
-                data-machine="contact"
-                aria-describedby="machine-tip-contact"
-              >
-                <span class="machine__light" aria-hidden="true"></span>
-                <span class="machine__signal" aria-hidden="true"></span>
-                <img
-                  class="machine__art" loading="lazy" decoding="async"
-                  src="assets/icons/contact-radar.svg"
-                  alt=""
-                  width="320"
-                  height="240"
-                />
-                <span
-                  class="machine__motion machine__motion--radar"
-                  aria-hidden="true"
-                >
-                  <i class="machine__radar-sweep"></i>
-                  <i class="machine__radar-echo machine__radar-echo--one"></i>
-                  <i class="machine__radar-echo machine__radar-echo--two"></i>
-                </span>
-                <span class="machine__plate">
-                  <strong>COMMUNICATIONS</strong>
-                  <small>CONTACT</small>
-                </span>
-                <span class="machine__metadata alt-data"
-                  >RADAR C-36 // READY</span
-                >
-                <span
-                  class="machine-tooltip"
-                  id="machine-tip-contact"
-                  role="tooltip"
-                >
-                  Open a direct communication channel
-                </span>
-              </a>
-            </nav>
-
-            <p class="factory-instruction">
-              <span aria-hidden="true">[ LMB ]</span>
-              Select a machine
-              <span
-                class="factory-instruction__divider"
-                aria-hidden="true"
-              ></span>
-              Keyboard navigation available
-            </p>
-          </div>
-        </section>
 
         <section
           class="site-view site-view--cpu"
@@ -1269,7 +785,7 @@
                   type="button"
                   id="pause-button"
                   aria-pressed="false"
-                  aria-keyshortcuts="Space"
+                  aria-keyshortcuts="Space Alt+M"
                 >
                   SPACE : PAUSE
                 </button>

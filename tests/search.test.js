@@ -175,7 +175,7 @@ test("each index entry links directly to a project before the expandable notes",
   assert.deepEqual(paths.sort(), guides.map((guide) => guide.pathname).sort());
   assert.doesNotMatch(directory, /<details|<(?:a|li)\b[^>]*\s(?:hidden|aria-hidden="true")/);
   assert.equal((home.html.match(/<h1\b/g) || []).length, 1);
-  for (const id of ["cpu", "ecosystem", "factory"]) {
+  for (const id of ["cpu", "ecosystem"]) {
     assert.ok(home.html.includes('href="#' + id + '"'));
   }
 });

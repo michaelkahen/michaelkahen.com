@@ -22,8 +22,6 @@ local PDF. The review is excluded from indexing and has no production entry poin
 - Introduce Michael, then show the four projects directly on the homepage.
   Keep the profile, education, project summaries, technical specifications,
   technologies, resume, contact details and social links.
-- Use the existing plain navigation labels first. Preserve the factory names,
-  technical labels and artwork in an optional view so they remain accessible.
 - Retain the full case studies and guides, both interactive demos, source
   links, resume view and download actions, copy-address control, keyboard
   navigation and motion preferences. Keep existing inbound section and demo
