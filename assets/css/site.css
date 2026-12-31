@@ -124,41 +124,36 @@ summary::-webkit-details-marker { display: none; }
 summary::before { content: "+"; width: 1em; font: 17px/1 var(--mono-font); }
 details[open] > summary::before { content: "−"; }
 #about-title { font-size: 22px; margin-top: 18px; }
-.notes article { margin-block: 24px; padding-top: 24px; border-top: 1px solid transparent; }
+.notes article { margin-block: 24px; padding-top: 24px; border-top: 1px solid var(--rule); }
 .notes h3 { font-size: 19px; margin-bottom: 10px; }
 .specs { margin-top: 6px; }
 .specs dl div { display: grid; grid-template-columns: 25% 1fr; gap: 10px; padding-block: 6px; }
 .specs dt { color: var(--ink); font-weight: 550; }
 .specs .tech { font-size: 13px; margin-bottom: 10px; }
-#contact, #resume { padding-top: 37px; margin-top: 32px; border-top: 1px solid transparent; }
+#contact, #resume { padding-top: 37px; margin-top: 32px; border-top: 1px solid var(--rule); }
 #contact:target h2, #resume:target h2 { color: var(--accent); }
 .email { margin-top: 10px; gap: 0 16px; }
 .email a { color: var(--ink); font-size: 20px; letter-spacing: -.025em; padding: 5px 0; }
 #copy-email-button { border: 0; background: none; padding: 0; font-size: 14px; }
 #resume .links { margin-top: 8px; }
-.foot { margin-top: 40px; border-top: 1px solid transparent; padding-top: 16px; }
+.foot { margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 16px; }
 .foot a { font-size: 14px; color: var(--muted); }
 
-/* Empty pseudo-elements draw over the reserved 1px borders. */
+/* Leave 4px of paper on each side of the square via. */
 .notes article, #contact, #resume, .foot { position: relative; }
 :is(.notes article, #contact, #resume, .foot)::before {
   content: "";
   position: absolute;
   pointer-events: none;
-  inset: -5px 0 auto;
-  height: 9px;
-  color: var(--rule);
-  --dot: radial-gradient(circle, currentColor 1.5px, transparent 2.5px);
-  --wire: linear-gradient(currentColor, currentColor);
-  background:
-    var(--dot) left top / 5px 5px,
-    var(--wire) left 2px top 2px / 46px 1px,
-    var(--wire) left 48px top 2px / 1px 5px,
-    var(--wire) right 2px bottom 2px / calc(100% - 50px) 1px,
-    var(--dot) right bottom / 5px 5px;
-  background-repeat: no-repeat;
+  inset: -4px 0 auto;
+  margin-inline: auto;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #a69cbe;
+  box-shadow: 0 0 0 4px var(--paper);
+  background: var(--paper);
 }
-.notes article:nth-of-type(even)::before, #resume::before { transform: scaleX(-1); }
 
 @media (max-width: 680px) {
   .index { padding-top: max(36px, env(safe-area-inset-top)); }
