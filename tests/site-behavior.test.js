@@ -22,6 +22,7 @@ function boot({
 			this.attributes = new Map();
 			this.listeners = new Map();
 			this.classes = new Set();
+			this.children = [];
 			this.classList = {
 				add: (value) => this.classes.add(value),
 				remove: (value) => this.classes.delete(value),
@@ -43,7 +44,23 @@ function boot({
 		removeAttribute(key) {
 			this.attributes.delete(key);
 		}
-		querySelector() {
+		append(...children) {
+			for (const child of children) {
+				child.parent = this;
+				this.children.push(child);
+			}
+		}
+		appendChild(child) { this.append(child); }
+		remove() {
+			this.parent.children = this.parent.children.filter((node) => node !== this);
+		}
+		querySelector(selector) {
+			if (selector === ".feature-loader__error") {
+				return this.children.find((node) => node.className === "feature-loader__error");
+			}
+			if (selector === "button") {
+				return this.children.flatMap((node) => node.children).find((node) => node.tagName === "BUTTON");
+			}
 			return this.child || (this.child = new Element());
 		}
 		scrollIntoView() { this.scrolled = true; }
@@ -74,6 +91,9 @@ function boot({
 		return link;
 	});
 	const document = new Element();
+	document.head = new Element();
+	document.body = new Element();
+	document.createElement = (tag) => Object.assign(new Element(), { tagName: tag.toUpperCase() });
 	document.hidden = false;
 	document.getElementById = get;
 	document.querySelector = get;
@@ -106,9 +126,14 @@ function boot({
 	window.setTimeout = () => 1;
 	window.clearTimeout = () => {};
 	const featureCalls = [];
+	let paused = false;
 	window.ECOSYSTEM = {
 		setActive: (value) => featureCalls.push(["active", value]),
-		setPaused: (value) => featureCalls.push(["paused", value]),
+		isPaused: () => paused,
+		setPaused(value) {
+			paused = value;
+			featureCalls.push(["paused", value]);
+		},
 	};
 	vm.runInNewContext(source, {
 		window,
@@ -132,6 +157,67 @@ test("reduced motion starts the ecosystem paused", () => {
 	]);
 	assert.equal(app.get("ecosystem").hidden, false);
 });
+
+test("Alt+M toggles the live pause state after a button or Space change", () => {
+	const app = boot({ reduced: true, hash: "#ecosystem" });
+	const simulation = app.window.ECOSYSTEM;
+	simulation.setPaused(false);
+	toggleMotion(app);
+	assert.equal(simulation.isPaused(), true);
+	assert.equal(app.storage.get("mk-motion"), "paused");
+});
+
+const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+test("direct CPU launches focus the lab once both assets load", async () => {
+	const { document, window, get } = boot({ hash: "#cpu" });
+	window.CPU_LAB = { setActive() {} };
+	document.body.children[0].emit("load");
+	await settle();
+	assert.equal(document.activeElement, undefined);
+	document.head.children[0].emit("load");
+	await settle();
+	assert.equal(document.activeElement, get("cpu").child);
+	assert.equal(get("cpu-loader").hidden, true);
+});
+
+for (const failure of ["script", "stylesheet"]) {
+	test("CPU lab retries only the failed " + failure, async () => {
+		const { document, window, get } = boot({ hash: "#cpu" });
+		const loader = get("cpu-loader");
+		const failed = failure === "script" ? document.body : document.head;
+		const other = failure === "script" ? document.head : document.body;
+		const success = other.children[0];
+		const calls = [];
+		const api = { setActive: (active) => calls.push(active) };
+		if (failure === "stylesheet") window.CPU_LAB = api;
+		success.emit("load");
+		failed.children[0].emit("error");
+		await settle();
+		document.emit("visibilitychange");
+		assert.deepEqual(calls, []);
+		assert.equal(failed.children.length, 0);
+		assert.equal(loader.attributes.get("role"), "alert");
+		assert.equal(document.activeElement, loader.querySelector("button"));
+		if (failure === "script") {
+			document.activeElement.emit("click");
+		} else {
+			window.location.hash = "#projects";
+			window.emit("hashchange");
+			window.location.hash = "#cpu";
+			window.emit("hashchange");
+		}
+		assert.equal(other.children.length, 1);
+		assert.equal(other.children[0], success);
+		assert.equal(failed.children.length, 1);
+		window.CPU_LAB = api;
+		failed.children[0].emit("load");
+		await settle();
+		assert.deepEqual(calls, [true]);
+		assert.equal(loader.hidden, true);
+		assert.equal(document.activeElement, get("cpu").child);
+	});
+}
 
 test("explicit ecosystem motion choice overrides the system and is persisted", () => {
 	const app = boot({ reduced: true, storedMotion: "running", hash: "#ecosystem" });

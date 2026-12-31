@@ -36,11 +36,11 @@ test("the critical path loads only the shared stylesheet and boot controller", (
 		.map((tag) => attribute(tag, "src"))
 		.filter(Boolean);
 
-	assert.deepEqual(stylesheetUrls, ["assets/css/site.css?v=20261231-2"]);
-	assert.deepEqual(scriptUrls, ["assets/js/site.js?v=20261231-2"]);
+	assert.deepEqual(stylesheetUrls, ["assets/css/site.css?v=20261231-3"]);
+	assert.deepEqual(scriptUrls, ["assets/js/site.js?v=20261231-3"]);
 	assert.match(
 		tags("script").find(
-			(tag) => attribute(tag, "src") === "assets/js/site.js?v=20261231-2",
+			(tag) => attribute(tag, "src") === "assets/js/site.js?v=20261231-3",
 		),
 		/\sdefer(?:\s|>)/i,
 	);
@@ -72,16 +72,25 @@ test("search and social descriptions identify the owner and featured work", () =
 		),
 	);
 	assert.equal(descriptions.length, 3);
+	const description = attribute(descriptions[0], "content");
+	assert.match(description, /Michael Kahen, computer engineer and Stony Brook graduate/);
+	assert.match(description, /e-commerce, warehouse automation, a RISC-V simulator, and an ASCII ecosystem/);
 	for (const tag of descriptions) {
-		assert.match(attribute(tag, "content"), /Michael Kahen/);
-		assert.match(attribute(tag, "content"), /RISC-V/);
-		assert.match(attribute(tag, "content"), /Ninety Union/);
-		assert.match(attribute(tag, "content"), /Orders Process/);
+		assert.equal(attribute(tag, "content"), description);
 	}
 	const schema = JSON.parse(
 		html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],
 	);
-	assert.ok(schema["@graph"].some((entry) => entry["@type"] === "ProfilePage"));
+	const profile = schema["@graph"].find((entry) => entry["@type"] === "ProfilePage");
+	assert.equal(profile.description, description);
+});
+
+test("homepage arrows distinguish project pages from external sites", () => {
+	assert.equal(html.match(/class="arrow" aria-hidden="true">→/g).length, 4);
+	for (const [, url, content] of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+		if (content.includes("↗")) assert.match(url, /^https:\/\//);
+		if (content.includes("→")) assert.doesNotMatch(url, /^https:\/\//);
+	}
 });
 
 test("resume references retain a single cache version and the real filename", () => {
@@ -124,7 +133,7 @@ test("heavy feature assets are declared as lazy route entry points", () => {
 	);
 	assert.equal(
 		attribute(shell, "data-ecosystem-script"),
-		"assets/js/ecosystem.js?v=20260907",
+		"assets/js/ecosystem.js?v=20261231",
 	);
 	assert.equal(
 		attribute(shell, "data-ecosystem-style"),
@@ -167,6 +176,7 @@ test("third-person search descriptions do not leak into visible portfolio copy",
 	const body = html.split("<body>")[1];
 	assert.doesNotMatch(body, /Michael Kahen is|Explore his/);
 	assert.match(body, /I build software, developer/);
+	assert.match(body, /computer architecture, and ecosystem simulation/);
 });
 
 test("document IDs remain unique", () => {

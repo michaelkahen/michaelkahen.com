@@ -564,7 +564,7 @@
   let simulationTime = 0;
   let maxGeneration = 0;
   let isPaused = false;
-  let isViewActive = true;
+  let isViewActive = false;
   let isDocumentVisible = !document.hidden;
   let simulationSpeedIndex = 0;
   let simulationAccumulator = 0;
@@ -3342,6 +3342,9 @@
   window.ECOSYSTEM = {
     setActive: setViewActive,
     setPaused: setPaused,
+    isPaused: function () {
+      return isPaused;
+    },
     isActive: function () {
       return isViewActive;
     },

@@ -44,24 +44,23 @@
 	const featureModules = {
 		ecosystem: {
 			apiName: "ECOSYSTEM",
+			api: window.ECOSYSTEM,
 			loader: document.getElementById("ecosystem-loader"),
 			scriptUrl: shell.dataset.ecosystemScript,
 			stylesheetUrl: shell.dataset.ecosystemStyle,
-			failureTitle: "BIOSPHERE FAILED TO INITIALIZE",
-			failureToast: "Unable to load the ecosystem",
+			failureTitle: "Biosphere Unit couldn’t load",
 			respectsMotionPreference: true,
 		},
 		cpu: {
 			apiName: "CPU_LAB",
+			api: window.CPU_LAB,
 			loader: document.getElementById("cpu-loader"),
 			scriptUrl: shell.dataset.cpuScript,
 			stylesheetUrl: shell.dataset.cpuStyle,
-			failureTitle: "CPU LAB FAILED TO INITIALIZE",
-			failureToast: "Unable to load the CPU lab",
+			failureTitle: "RISC-V Pipeline Lab couldn’t load",
 			respectsMotionPreference: false,
 		},
 	};
-	const featureLoadPromises = new Map();
 
 	let activeRoute = null;
 	let toastTimer = 0;
@@ -69,7 +68,7 @@
 		"(prefers-reduced-motion: reduce)",
 	);
 	let motionChoice = readPreference("mk-motion");
-	let motionPaused =
+	const prefersPause = () =>
 		motionChoice === "paused" ||
 		(motionChoice !== "running" && motionPreference.matches);
 
@@ -98,19 +97,8 @@
 		return Object.hasOwn(routes, requestedRoute) ? requestedRoute : "home";
 	}
 
-	function setMotionPaused(paused, announce) {
-		motionPaused = Boolean(paused);
-		if (window.ECOSYSTEM) {
-			window.ECOSYSTEM.setPaused(motionPaused);
-		}
-
-		if (announce) {
-			motionChoice = motionPaused ? "paused" : "running";
-			writePreference("mk-motion", motionChoice);
-			showToast(
-				motionPaused ? "Simulation paused" : "Simulation resumed",
-			);
-		}
+	function applyMotionPreference() {
+		featureModules.ecosystem.api?.setPaused(prefersPause());
 	}
 
 	function showToast(message) {
@@ -156,16 +144,8 @@
 			return;
 		}
 
-		if (
-			activeRoute === "ecosystem" &&
-			route !== "ecosystem" &&
-			window.ECOSYSTEM
-		) {
-			window.ECOSYSTEM.setActive(false);
-		}
-
-		if (activeRoute === "cpu" && route !== "cpu" && window.CPU_LAB) {
-			window.CPU_LAB.setActive(false);
+		if (activeRoute !== route) {
+			featureModules[activeRoute]?.api?.setActive(false);
 		}
 
 		// The index uses ordinary anchors. Only the full-screen tools replace it.
@@ -182,140 +162,115 @@
 			nextView.scrollIntoView({ block: "start" });
 		}
 
-		const ready = featureModules[route] && loadFeatureModule(route);
-
-		if (moveFocus) {
-			// Lazy views hide their headings until the stylesheet has loaded.
+		const feature = featureModules[route];
+		if (moveFocus || feature) {
+			// Direct launches also need focus inside the lab for keyboard shortcuts.
 			const focus = () => window.requestAnimationFrame(() => {
-				if (activeRoute === route) focusViewHeading(nextView);
+				if (activeRoute !== route) return;
+				if (feature && !feature.api) {
+					feature.loader.querySelector("button")?.focus();
+				} else {
+					focusViewHeading(nextView);
+				}
 			});
-			if (ready) ready.then(focus);
+			if (feature) loadFeatureModule(route).then(focus);
 			else focus();
 		}
 
 		routeAnnouncer.textContent = routes[route].announcement + " opened";
 	}
 
-	function loadStylesheet(url) {
-		return new Promise((resolve, reject) => {
-			const link = document.createElement("link");
-			link.rel = "stylesheet";
-			link.href = url;
-			link.addEventListener(
-				"load",
-				() => {
-					resolve(link);
-				},
-				{ once: true },
-			);
-			link.addEventListener(
-				"error",
-				() => {
-					link.remove();
-					reject(new Error("Unable to load " + url + "."));
-				},
-				{ once: true },
-			);
-			document.head.appendChild(link);
-		});
-	}
+	function loadAsset(feature, type) {
+		// Keep successful and in-flight requests when the other asset fails.
+		if (feature[type]) return feature[type];
+		const url = feature[type + "Url"];
+		const isScript = type === "script";
+		const element = document.createElement(isScript ? "script" : "link");
+		if (isScript) {
+			element.src = url;
+			element.async = true;
+		} else {
+			element.rel = "stylesheet";
+			element.href = url;
+		}
 
-	function loadScript(url) {
-		return new Promise((resolve, reject) => {
-			const script = document.createElement("script");
-			script.src = url;
-			script.async = true;
-			script.addEventListener(
-				"load",
-				() => {
-					resolve(script);
-				},
-				{ once: true },
-			);
-			script.addEventListener(
-				"error",
-				() => {
-					script.remove();
-					reject(new Error("Unable to load " + url + "."));
-				},
-				{ once: true },
-			);
-			document.body.appendChild(script);
+		feature[type] = new Promise((resolve, reject) => {
+			element.addEventListener("load", () => {
+				if (isScript && typeof window[feature.apiName]?.setActive !== "function") {
+					reject(new Error("The demo could not start."));
+				} else {
+					resolve();
+				}
+			}, { once: true });
+			element.addEventListener("error", () => {
+				reject(new Error("Unable to load " + url + "."));
+			}, { once: true });
+			(isScript ? document.body : document.head).appendChild(element);
+		}).catch((error) => {
+			element.remove();
+			feature[type] = null;
+			throw error;
 		});
+		return feature[type];
 	}
 
 	function featureShouldBeActive(route) {
 		return !document.hidden && activeRoute === route;
 	}
 
-	function showFeatureError(feature, error) {
+	function showFeatureError(route) {
+		const feature = featureModules[route];
 		const content = document.createElement("div");
 		const title = document.createElement("strong");
 		const detail = document.createElement("small");
+		const retry = document.createElement("button");
 		const back = document.createElement("a");
+		retry.type = "button";
+		retry.textContent = "Try again";
+		retry.addEventListener("click", () => revealView(route, true));
 		back.href = "#projects";
 		back.textContent = "← Back to projects";
 		content.className = "feature-loader__error";
 		title.textContent = feature.failureTitle;
-		detail.textContent = error.message;
-		content.append(title, detail, back);
-		feature.loader.replaceChildren(content);
+		detail.textContent = "Check your connection and try again.";
+		content.append(title, detail, retry, back);
 		feature.loader.setAttribute("role", "alert");
-		showToast(feature.failureToast);
+		feature.loader.append(content);
 	}
 
 	function loadFeatureModule(route) {
 		const feature = featureModules[route];
 		const view = views.get(route);
-		const existingApi = window[feature.apiName];
-		const pendingLoad = featureLoadPromises.get(route);
-
-		if (pendingLoad) {
-			return pendingLoad.then((api) => {
-				if (api) {
-					api.setActive(featureShouldBeActive(route));
-				}
-				return api;
-			});
-		}
-
-		if (existingApi) {
+		if (feature.api) {
 			feature.loader.hidden = true;
-			existingApi.setActive(featureShouldBeActive(route));
-			return Promise.resolve(existingApi);
+			feature.api.setActive(featureShouldBeActive(route));
+			return Promise.resolve();
 		}
+		if (feature.loading) return feature.loading;
 
-		feature.loader.hidden = false;
+		feature.loader.querySelector(".feature-loader__error")?.remove();
 		feature.loader.setAttribute("role", "status");
 		view.setAttribute("aria-busy", "true");
-		const loadPromise = Promise.all([
-			loadStylesheet(feature.stylesheetUrl),
-			loadScript(feature.scriptUrl),
+		feature.loading = Promise.all([
+			loadAsset(feature, "stylesheet"),
+			loadAsset(feature, "script"),
 		])
 			.then(() => {
-				const api = window[feature.apiName];
-				if (!api || typeof api.setActive !== "function") {
-					throw new Error("The feature lifecycle API did not initialize.");
-				}
-
+				feature.api = window[feature.apiName];
 				feature.loader.hidden = true;
-				view.removeAttribute("aria-busy");
-				if (feature.respectsMotionPreference) api.setPaused(motionPaused);
-				api.setActive(featureShouldBeActive(route));
-				return api;
+				if (feature.respectsMotionPreference) applyMotionPreference();
+				feature.api.setActive(featureShouldBeActive(route));
 			})
-			.catch((error) => {
-				const api = window[feature.apiName];
-				if (api && typeof api.setActive === "function") {
-					api.setActive(false);
-				}
+			.catch(() => {
+				feature.api = null;
+				feature.loader.hidden = false;
+				showFeatureError(route);
+			})
+			.finally(() => {
 				view.removeAttribute("aria-busy");
-				showFeatureError(feature, error);
-				return null;
+				feature.loading = null;
 			});
-
-		featureLoadPromises.set(route, loadPromise);
-		return loadPromise;
+		return feature.loading;
 	}
 
 	function copyEmailAddress() {
@@ -376,9 +331,18 @@
 			return;
 		}
 
-		if (activeRoute === "ecosystem" && event.key.toLowerCase() === "m") {
+		const ecosystem = featureModules.ecosystem.api;
+		if (
+			activeRoute === "ecosystem" &&
+			ecosystem &&
+			(event.code === "KeyM" || event.key.toLowerCase() === "m")
+		) {
 			event.preventDefault();
-			setMotionPaused(!motionPaused, true);
+			const paused = !ecosystem.isPaused();
+			ecosystem.setPaused(paused);
+			motionChoice = paused ? "paused" : "running";
+			writePreference("mk-motion", motionChoice);
+			showToast(paused ? "Simulation paused" : "Simulation resumed");
 		}
 	});
 
@@ -390,14 +354,13 @@
 
 	motionPreference.addEventListener("change", () => {
 		if (motionChoice !== "paused" && motionChoice !== "running") {
-			setMotionPaused(motionPreference.matches, false);
+			applyMotionPreference();
 		}
 	});
 
 	document.addEventListener("visibilitychange", () => {
 		for (const [route, feature] of Object.entries(featureModules)) {
-			const api = window[feature.apiName];
-			if (api) api.setActive(featureShouldBeActive(route));
+			feature.api?.setActive(featureShouldBeActive(route));
 		}
 	});
 
@@ -405,6 +368,6 @@
 		revealView(routeFromHash(), true);
 	});
 
-	setMotionPaused(motionPaused, false);
+	applyMotionPreference();
 	revealView(routeFromHash(), false);
 })();
