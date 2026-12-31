@@ -36,7 +36,7 @@ test("the critical path loads only the shared stylesheet and boot controller", (
 		.map((tag) => attribute(tag, "src"))
 		.filter(Boolean);
 
-	assert.deepEqual(stylesheetUrls, ["assets/css/site.css?v=20261231-3"]);
+	assert.deepEqual(stylesheetUrls, ["assets/css/site.css?v=20261231-6"]);
 	assert.deepEqual(scriptUrls, ["assets/js/site.js?v=20261231-3"]);
 	assert.match(
 		tags("script").find(
