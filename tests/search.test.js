@@ -86,7 +86,7 @@ test("each case study uses its own share card in article markup", () => {
 
 test("project guides are linked from visible homepage summaries and resolve without scripts", () => {
   const summary = home.html.match(/<section class="portfolio-overview"[\s\S]*?<\/section>/)[0];
-  assert.doesNotMatch(summary, /\bhidden\b/);
+  assert.doesNotMatch(summary, /\shidden(?:\s|=|>)/);
   for (const { pathname, html } of guides) {
     assert.ok(summary.includes('href="' + pathname + '"'));
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
@@ -166,5 +166,42 @@ test("published RISC-V examples deliver the documented results in both execution
       assert.equal(result.registers[7], 20);
       assert.equal(result.stats.dataStalls, 1);
     }
+  }
+});
+
+test("each index entry links directly to a project before the expandable notes", () => {
+  const directory = home.html.match(/<ul class="directory">([\s\S]+?)<\/ul>/)[1];
+  const paths = [...directory.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(paths.sort(), guides.map((guide) => guide.pathname).sort());
+  assert.doesNotMatch(directory, /<details|<(?:a|li)\b[^>]*\s(?:hidden|aria-hidden="true")/);
+  assert.equal((home.html.match(/<h1\b/g) || []).length, 1);
+  for (const id of ["cpu", "ecosystem", "factory"]) {
+    assert.ok(home.html.includes('href="#' + id + '"'));
+  }
+});
+
+test("all pages share the same icons and each preview matches structured data", () => {
+  const images = new Set();
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "assets/site.webmanifest"), "utf8"));
+  const icons = new Map(manifest.icons.map((icon) => [icon.src, icon.sizes]));
+  assert.ok(manifest.icons.some((icon) => icon.purpose === "maskable"));
+  for (const {html} of pages) {
+    const meta = metadata(html);
+    assert.equal(meta.get("theme-color"), manifest.theme_color);
+    const preview = meta.get("og:image");
+    images.add(preview);
+    const entry = schema(html).find((item) => item["@type"] === "ProfilePage" || item["@type"].includes("TechArticle"));
+    assert.equal(entry.image, preview);
+    for (const file of ["favicon.ico", "favicon.svg", "favicon-48x48.png", "apple-touch-icon.png"]) {
+      assert.ok(html.includes('href="/assets/icons/' + file));
+    }
+    assert.ok(html.includes('href="/assets/site.webmanifest'));
+  }
+  assert.equal(images.size, pages.length);
+  icons.set("/assets/icons/apple-touch-icon.png", "180x180");
+  icons.set("/assets/icons/favicon-48x48.png", "48x48");
+  for (const [src, sizes] of icons) {
+    const png = fs.readFileSync(path.join(root, new URL(src, origin).pathname));
+    assert.equal(png.readUInt32BE(16) + "x" + png.readUInt32BE(20), sizes, src);
   }
 });

@@ -19,8 +19,8 @@
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
-    <meta name="theme-color" content="#171a18" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#faf9fc" />
+    <meta name="color-scheme" content="light" />
 
     <link rel="canonical" href="https://michaelkahen.com/" />
     <link
@@ -29,20 +29,20 @@
       href="/sitemap.xml"
       title="Sitemap"
     />
-    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/icons/favicon.svg?v=20261231" type="image/svg+xml" sizes="any" />
+    <link rel="icon" href="/assets/icons/favicon.ico?v=20261231" sizes="16x16 32x32 48x48" />
     <link
       rel="icon"
-      href="/assets/icons/favicon-48x48.png"
+      href="/assets/icons/favicon-48x48.png?v=20261231"
       type="image/png"
       sizes="48x48"
     />
     <link
       rel="apple-touch-icon"
-      href="/assets/icons/apple-touch-icon.png"
+      href="/assets/icons/apple-touch-icon.png?v=20261231"
       sizes="180x180"
     />
-    <link rel="manifest" href="/assets/site.webmanifest" />
+    <link rel="manifest" href="/assets/site.webmanifest?v=20261231" />
 
     <meta
       property="og:title"
@@ -110,12 +110,13 @@
             "@id": "https://michaelkahen.com/#profile-page",
             "url": "https://michaelkahen.com/",
             "name": "Michael Kahen | Computer Engineer & Software Developer",
+            "image": "https://michaelkahen.com/assets/images/michael-kahen-social-card.png",
             "description": "I build software, developer tools, and automations.",
             "inLanguage": "en-US",
             "isPartOf": { "@id": "https://michaelkahen.com/#website" },
             "mainEntity": { "@id": "https://michaelkahen.com/#michael-kahen" },
             "dateCreated": "2026-07-15T00:00:00-04:00",
-            "dateModified": "2026-12-04T00:00:00-05:00",
+            "dateModified": "2026-12-31T00:00:00-05:00",
             "hasPart": [
               { "@id": "https://michaelkahen.com/projects/ninety-union/#case-study" },
               { "@id": "https://michaelkahen.com/projects/orders-process/#case-study" },
@@ -177,8 +178,8 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261204-3" />
-    <script defer src="assets/js/site.js?v=20260907"></script>
+    <link rel="stylesheet" href="assets/css/site.css?v=20261231" />
+    <script defer src="assets/js/site.js?v=20261231"></script>
   </head>
   <body>
     <a class="skip-link" href="#site-content">Skip to content</a>
@@ -187,61 +188,180 @@
       class="site-shell"
       id="site-shell"
       data-route="home"
+      data-factory-style="assets/css/factory.css?v=20261231"
       data-ecosystem-script="assets/js/ecosystem.js?v=20260907"
-      data-ecosystem-style="assets/css/ecosystem.css?v=20260907"
+      data-ecosystem-style="assets/css/ecosystem.css?v=20261231"
       data-cpu-script="assets/js/cpu.js?v=20260907"
-      data-cpu-style="assets/css/cpu.css?v=20260907"
+      data-cpu-style="assets/css/cpu.css?v=20261231"
     >
-      <header class="site-header">
-        <a class="site-identity" href="#home" aria-label="My portfolio home">
-          <img src="assets/icons/favicon.svg" alt="" width="38" height="38" />
-          <span>
-            <strong>MICHAEL KAHEN</strong>
-            <small>COMPUTER ENGINEER</small>
-          </span>
-        </a>
+      <main id="site-content" tabindex="-1">
+        <div class="index">
+          <header id="home" data-view="home">
+            <img class="computer" src="assets/icons/computer.svg" width="100" height="81" alt="" />
+            <h1 id="home-title">Michael Kahen</h1>
+            <p class="role">Computer Engineer</p>
+            <p class="bio">I'm Michael Kahen, a computer engineer and Stony Brook University Class of 2025 graduate. I build software, developer tools, and automations. My projects span <span class="keep">e-commerce</span>, warehouse operations, computer architecture, and autonomous simulation.</p>
+            <nav class="links" aria-label="Portfolio">
+              <a href="assets/documents/Michael_Kahen_Resume.pdf?v=20261112" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/michaelkahen" target="_blank" rel="me noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://www.linkedin.com/in/michaelkahen/" target="_blank" rel="me noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+              <a href="#contact" data-nav-route="contact">Contact</a>
+            </nav>
+          </header>
 
-        <div class="system-readout" aria-hidden="true">
-          <span>FACTORY MK-01</span>
-          <span class="system-readout__online">
-            <i></i>
-            SYSTEM ONLINE
-          </span>
+          <section class="portfolio-overview" id="projects" data-view="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title">My Projects</h2>
+            <ul class="directory">
+              <li>
+                <a href="/projects/ninety-union/">
+                  <strong>Ninety Union</strong><span class="leader"></span>
+                  <span class="type">E-commerce platform</span><span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="/projects/orders-process/">
+                  <strong>Orders Process</strong><span class="leader"></span>
+                  <span class="type">Warehouse automation</span><span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="/projects/ascii-ecosystem/">
+                  <strong>Biosphere Unit</strong><span class="leader"></span>
+                  <span class="type">Autonomous ecosystem</span><span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="/projects/risc-v-pipeline-simulator/">
+                  <strong>RISC-V Pipeline Lab</strong><span class="leader"></span>
+                  <span class="type">Cycle-level CPU debugger</span><span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+            <details class="notes">
+              <summary>Engineering notes</summary>
+              <h3 id="about-title">Computer engineering and software projects</h3>
+              <article id="ninety-union-project-detail">
+                <h4 id="ninety-union-project-title"><a href="/projects/ninety-union/">Ninety Union e-commerce platform</a></h4>
+                <p>Built a Next.js storefront, Medusa commerce backend, and creator portal. Migrated 9,445 product variants from Squarespace.</p>
+                <details class="specs">
+                  <summary>Technical details</summary>
+                  <img src="assets/icons/commerce-dispatch.svg" alt="Factory dispatch station scanning a shipping carton on a conveyor" width="320" height="240" loading="lazy" decoding="async" />
+                  <p>I built and launched a multi-brand footwear store with a commerce Admin and creator portal.</p>
+                  <dl>
+                    <div><dt>Storefront</dt><dd>Catalog search, customer accounts, and Stripe checkout</dd></div>
+                    <div><dt>Creators</dt><dd>Applications, promotion codes, and commissions</dd></div>
+                    <div><dt>Migration</dt><dd>9,445 variants reconciled, with historical orders and URLs preserved</dd></div>
+                  </dl>
+                  <p class="tech">Next.js · Medusa · PostgreSQL · Stripe</p>
+                </details>
+                <div class="links">
+                  <a href="/projects/ninety-union/">Read case study →</a>
+                  <a href="https://ninetyunion.com/" target="_blank" rel="noopener noreferrer">Visit live site <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+              <article id="orders-process-project-detail">
+                <h4 id="orders-process-project-title"><a href="/projects/orders-process/">Orders Process warehouse automation</a></h4>
+                <p>Built a Python and Supabase tool that turns order exports into warehouse pick sheets and verifies shoe UPCs and shipping labels.</p>
+                <details class="specs">
+                  <summary>Technical details</summary>
+                  <img src="assets/icons/order-verification.svg" alt="Warehouse verification station with a printed pick sheet and handheld barcode scanner" width="320" height="240" loading="lazy" decoding="async" />
+                  <p>I automated pick-sheet preparation and built a barcode workflow to verify each shipment.</p>
+                  <dl>
+                    <div><dt>Inputs</dt><dd>Pavo orders, OMS UPC catalog, and tracking CSVs</dd></div>
+                    <div><dt>Outputs</dt><dd>Duplex PDFs with page QR codes and optional Excel</dd></div>
+                    <div><dt>Supabase</dt><dd>Page lookup for checking each shoe UPC and shipping label</dd></div>
+                  </dl>
+                  <p class="tech">Python · Streamlit · Supabase · Barcodes</p>
+                </details>
+                <div class="links">
+                  <a href="/projects/orders-process/">Read case study →</a>
+                </div>
+              </article>
+              <article id="biosphere-project-detail">
+                <h4 id="biosphere-project-title"><a href="/projects/ascii-ecosystem/">ASCII ecosystem simulation</a></h4>
+                <p>Watch autonomous wildlife seek food, hunt, reproduce, and inherit traits in a procedural world. My Biosphere Unit combines fixed-step agent behavior with responsive Canvas 2D rendering.</p>
+                <details class="specs">
+                  <summary>Technical details</summary>
+                  <img src="assets/icons/biosphere-module.svg" alt="Biosphere ecosystem module with illuminated habitat telemetry" width="320" height="240" loading="lazy" decoding="async" />
+                  <p>I built a real-time autonomous ASCII ecosystem with procedural terrain, evolving wildlife, weather, resources, and live population telemetry.</p>
+                  <dl>
+                    <div><dt>Simulation</dt><dd>Fixed-step agents with energy, aging, reproduction, inheritance, and mutation</dd></div>
+                    <div><dt>Behavior</dt><dd>Wandering, seeking, fleeing, separation, hunting, and habitat boundaries</dd></div>
+                    <div><dt>World</dt><dd>Procedural terrain, lake, structures, vegetation, resources, and weather</dd></div>
+                    <div><dt>Rendering</dt><dd>Animated ASCII wildlife on a cached, responsive Canvas 2D scene</dd></div>
+                  </dl>
+                  <p class="tech">JavaScript · Canvas 2D · Agent Simulation · Procedural Generation</p>
+                </details>
+                <div class="links">
+                  <a href="/projects/ascii-ecosystem/">Read how the ecosystem works and run the simulation →</a>
+                  <a class="js-only" href="#ecosystem">Launch Biosphere Unit →</a>
+                  <a href="https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/ecosystem.js" target="_blank" rel="noopener noreferrer">View Source <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+              <article id="cpu-project-detail">
+                <h4 id="cpu-project-title"><a href="/projects/risc-v-pipeline-simulator/">RISC-V pipeline simulator</a></h4>
+                <p>Write RV32I assembly and step through a five-stage CPU pipeline. My RISC-V Pipeline Lab exposes forwarding, load-use stalls, branch prediction, data-cache timing, and register changes.</p>
+                <details class="specs">
+                  <summary>Technical details</summary>
+                  <img src="assets/icons/cpu-core.svg" alt="RISC-V processor core with five illuminated pipeline stages" width="320" height="240" loading="lazy" decoding="async" />
+                  <p>I built an interactive cycle-level CPU debugger with editable assembly, visible hazards, branch prediction, cache timing, and differential verification.</p>
+                  <dl>
+                    <div><dt>Pipeline</dt><dd>IF / ID / EX / MEM / WB with forwarding, stalls, and flushes</dd></div>
+                    <div><dt>Toolchain</dt><dd>Two-pass assembler with real RV32I machine-code encoding</dd></div>
+                    <div><dt>Performance</dt><dd>Adaptive branch predictor, direct-mapped cache, and CPI telemetry</dd></div>
+                    <div><dt>Verification</dt><dd>Deterministic tests against an independent sequential reference model</dd></div>
+                  </dl>
+                  <p class="tech">JavaScript · RISC-V · CPU Architecture · Verification</p>
+                </details>
+                <div class="links">
+                  <a href="/projects/risc-v-pipeline-simulator/">Read the architecture guide and try the CPU lab →</a>
+                  <a class="js-only" href="#cpu">Launch RISC-V Pipeline Lab →</a>
+                  <a href="https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/cpu.js" target="_blank" rel="noopener noreferrer">View Source <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+              <p>For my background, <a href="#resume">view my engineering resume</a>.
+                Have a role or project to discuss? <a href="#contact">Contact me</a>,
+                browse <a href="https://github.com/michaelkahen">my GitHub projects</a>,
+                or connect on <a href="https://www.linkedin.com/in/michaelkahen/">LinkedIn</a>.</p>
+            </details>
+          </section>
+
+          <section id="contact" data-view="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Let’s connect</h2>
+            <p>Have a project in mind, a role to discuss, or a question about my work? Send me an email. You can also find me on GitHub and LinkedIn.</p>
+            <div class="email">
+              <a href="mailto:michael@michaelkahen.com" aria-label="Compose email to michael@michaelkahen.com">michael@michaelkahen.com</a>
+              <button type="button" id="copy-email-button" data-email="michael@michaelkahen.com">Copy address</button>
+            </div>
+            <div class="links">
+              <a href="https://github.com/michaelkahen" target="_blank" rel="me noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://www.linkedin.com/in/michaelkahen/" target="_blank" rel="me noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            </div>
+          </section>
+
+          <section id="resume" data-view="resume" aria-labelledby="resume-title">
+            <h2 id="resume-title">My Resume</h2>
+            <p>My resume is ready as a PDF. Open it in a new tab or download a copy for later.</p>
+            <div class="links">
+              <a href="assets/documents/Michael_Kahen_Resume.pdf?v=20261112" target="_blank" rel="noopener noreferrer" class="document-slot" title="Michael_Kahen_Resume.pdf">View my resume <span aria-hidden="true">↗</span></a>
+              <a href="assets/documents/Michael_Kahen_Resume.pdf?v=20261112" download="Michael_Kahen_Resume.pdf">Download PDF ↓</a>
+            </div>
+            <p class="alt-data">TARGET: /assets/documents/Michael_Kahen_Resume.pdf?v=20261112</p>
+          </section>
+
+          <footer class="foot">
+            <a href="#home" data-nav-route="home">Back to top ↑</a>
+            <a class="js-only" href="#factory">Factory view</a>
+          </footer>
+          <noscript><p>JavaScript is required for the CPU lab, the ecosystem and the factory view. All project guides are readable without it.</p></noscript>
         </div>
 
-        <div class="header-actions" role="group" aria-label="Display controls">
-          <button
-            class="utility-button"
-            id="alt-mode-button"
-            type="button"
-            aria-pressed="false"
-            aria-keyshortcuts="Alt+A"
-            aria-label="Toggle alternate technical labels"
-          >
-            <span class="utility-button__lamp" aria-hidden="true"></span>
-            <span class="utility-button__label">ALT MODE</span>
-          </button>
-          <button
-            class="utility-button"
-            id="motion-button"
-            type="button"
-            aria-pressed="false"
-            aria-keyshortcuts="Alt+M"
-            aria-label="Toggle ambient motion"
-          >
-            <span class="utility-button__lamp" aria-hidden="true"></span>
-            <span class="utility-button__label">MOTION ON</span>
-          </button>
-        </div>
-      </header>
-
-      <main class="site-main" id="site-content" tabindex="-1">
-        <section
-          class="home-view"
-          id="home"
-          data-view="home"
-          aria-labelledby="home-title"
-        >
+        <section id="factory" data-view="factory" aria-labelledby="factory-title" hidden>
+          <div class="factory-bar">
+            <a href="#home">← Portfolio</a>
+            <button type="button" id="alt-mode-button" aria-pressed="false" aria-keyshortcuts="Alt+A" title="Toggle alternate technical labels"><span class="utility-button__label">ALT MODE</span></button>
+            <button type="button" id="motion-button" aria-pressed="false" aria-keyshortcuts="Alt+M" title="Toggle ambient motion"><span class="utility-button__label">MOTION ON</span></button>
+          </div>
           <div class="factory-stage">
             <nav
               class="factory-map"
@@ -485,7 +605,7 @@
 
               <section class="identity-hub" aria-label="About Michael Kahen">
                 <span class="identity-hub__eyebrow">ENGINEER PROFILE</span>
-                <h1 id="home-title">MICHAEL KAHEN</h1>
+                <h2 id="factory-title">MICHAEL KAHEN</h2>
                 <p>COMPUTER ENGINEER</p>
                 <p class="identity-hub__education">
                   STONY BROOK UNIVERSITY
@@ -509,7 +629,7 @@
                 <span class="machine__light" aria-hidden="true"></span>
                 <span class="machine__steam" aria-hidden="true"></span>
                 <img
-                  class="machine__art"
+                  class="machine__art" loading="lazy" decoding="async"
                   src="assets/icons/project-assembler.svg"
                   alt=""
                   width="320"
@@ -548,7 +668,7 @@
               >
                 <span class="machine__light" aria-hidden="true"></span>
                 <img
-                  class="machine__art"
+                  class="machine__art" loading="lazy" decoding="async"
                   src="assets/icons/resume-archive.svg"
                   alt=""
                   width="320"
@@ -587,7 +707,7 @@
               >
                 <span class="machine__light" aria-hidden="true"></span>
                 <img
-                  class="machine__art"
+                  class="machine__art" loading="lazy" decoding="async"
                   src="assets/icons/github-uplink.svg"
                   alt=""
                   width="320"
@@ -627,7 +747,7 @@
               >
                 <span class="machine__light" aria-hidden="true"></span>
                 <img
-                  class="machine__art"
+                  class="machine__art" loading="lazy" decoding="async"
                   src="assets/icons/linkedin-relay.svg"
                   alt=""
                   width="320"
@@ -670,7 +790,7 @@
                 <span class="machine__light" aria-hidden="true"></span>
                 <span class="machine__signal" aria-hidden="true"></span>
                 <img
-                  class="machine__art"
+                  class="machine__art" loading="lazy" decoding="async"
                   src="assets/icons/contact-radar.svg"
                   alt=""
                   width="320"
@@ -703,472 +823,13 @@
 
             <p class="factory-instruction">
               <span aria-hidden="true">[ LMB ]</span>
-              Select a machine or scroll to read about my work
+              Select a machine
               <span
                 class="factory-instruction__divider"
                 aria-hidden="true"
               ></span>
               Keyboard navigation available
             </p>
-          </div>
-          <section class="portfolio-overview" aria-labelledby="about-title">
-            <p class="section-label">ENGINEERING NOTES</p>
-            <h2 id="about-title">Computer engineering and software projects</h2>
-            <p>I'm Michael Kahen, a computer engineer and Stony Brook University
-              Class of 2025 graduate. I build software, developer tools, and
-              automations. My projects span e-commerce, warehouse operations,
-              computer architecture, and autonomous simulation.</p>
-            <div class="portfolio-overview__grid">
-              <article>
-                <h3><a href="/projects/ninety-union/">Ninety Union e-commerce platform</a></h3>
-                <p>Built a Next.js storefront, Medusa commerce backend, and creator portal. Migrated 9,445 product variants from Squarespace.</p>
-              </article>
-              <article>
-                <h3><a href="/projects/orders-process/">Orders Process warehouse automation</a></h3>
-                <p>Built a Python and Supabase tool that turns order exports into warehouse pick sheets and verifies shoe UPCs and shipping labels.</p>
-              </article>
-              <article>
-                <h3><a href="/projects/risc-v-pipeline-simulator/">RISC-V pipeline simulator</a></h3>
-                <p>Write RV32I assembly and step through a five-stage CPU pipeline.
-                  My RISC-V Pipeline Lab exposes forwarding, load-use stalls,
-                  branch prediction, data-cache timing, and register changes.</p>
-                <a href="/projects/risc-v-pipeline-simulator/">Read the architecture guide and try the CPU lab →</a>
-              </article>
-              <article>
-                <h3><a href="/projects/ascii-ecosystem/">ASCII ecosystem simulation</a></h3>
-                <p>Watch autonomous wildlife seek food, hunt, reproduce, and
-                  inherit traits in a procedural world. My Biosphere Unit combines
-                  fixed-step agent behavior with responsive Canvas 2D rendering.</p>
-                <a href="/projects/ascii-ecosystem/">Read how the ecosystem works and run the simulation →</a>
-              </article>
-            </div>
-            <p>For my background, <a href="#resume">view my engineering resume</a>.
-              Have a role or project to discuss? <a href="#contact">Contact me</a>,
-              browse <a href="https://github.com/michaelkahen">my GitHub projects</a>,
-              or connect on <a href="https://www.linkedin.com/in/michaelkahen/">LinkedIn</a>.</p>
-          </section>
-        </section>
-
-        <section
-          class="site-view"
-          id="projects"
-          data-view="projects"
-          aria-labelledby="projects-title"
-          hidden
-        >
-          <div class="machine-window machine-window--projects">
-            <header class="machine-window__titlebar">
-              <div>
-                <span class="machine-window__kicker"
-                  >ASSEMBLY COMPLEX A-01</span
-                >
-                <h1 id="projects-title">My Projects</h1>
-              </div>
-              <span class="machine-window__grip" aria-hidden="true"></span>
-              <a
-                class="window-close"
-                href="#home"
-                aria-label="Close projects and return home"
-                >×</a
-              >
-            </header>
-
-            <div class="project-console">
-              <aside
-                class="project-catalog"
-                aria-labelledby="project-catalog-title"
-              >
-                <div class="subheader">
-                  <h2 id="project-catalog-title">Production queue</h2>
-                  <span>4 / 4</span>
-                </div>
-                <button
-                  class="project-slot is-selected"
-                  type="button"
-                  data-project-selector="ninety-union"
-                  data-project-name="Ninety Union"
-                  data-project-code="NINETY-UNION-01"
-                  data-project-source="NINETYUNION.COM"
-                  aria-controls="ninety-union-project-detail"
-                  aria-pressed="true"
-                >
-                  <span class="project-slot__icon" aria-hidden="true">
-                    <img src="assets/icons/commerce-dispatch.svg" alt="" width="96" height="72" loading="lazy" decoding="async" />
-                    <span>01</span>
-                  </span>
-                  <span class="project-slot__copy">
-                    <strong>Ninety Union</strong>
-                    <small>E-commerce platform</small>
-                    <span class="project-slot__status"><i></i> LIVE</span>
-                  </span>
-                </button>
-                <button
-                  class="project-slot"
-                  type="button"
-                  data-project-selector="orders-process"
-                  data-project-name="Orders Process"
-                  data-project-code="ORDERS-PROCESS-02"
-                  data-project-source="ORDERS-PROCESS"
-                  aria-controls="orders-process-project-detail"
-                  aria-pressed="false"
-                >
-                  <span class="project-slot__icon" aria-hidden="true">
-                    <img src="assets/icons/order-verification.svg" alt="" width="96" height="72" loading="lazy" decoding="async" />
-                    <span>02</span>
-                  </span>
-                  <span class="project-slot__copy">
-                    <strong>Orders Process</strong>
-                    <small>Warehouse automation</small>
-                    <span class="project-slot__status"><i></i> CASE STUDY</span>
-                  </span>
-                </button>
-                <button
-                  class="project-slot"
-                  type="button"
-                  data-project-selector="biosphere"
-                  data-project-name="Biosphere Unit"
-                  data-project-code="BIOSPHERE-UNIT-03"
-                  data-project-source="/ECOSYSTEM.JS"
-                  aria-controls="biosphere-project-detail"
-                  aria-pressed="false"
-                >
-                  <span class="project-slot__icon" aria-hidden="true">
-                    <img
-                      src="assets/icons/biosphere-module.svg"
-                      alt=""
-                      width="96"
-                      height="72"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span>03</span>
-                  </span>
-                  <span class="project-slot__copy">
-                    <strong>Biosphere Unit</strong>
-                    <small>Autonomous ecosystem</small>
-                    <span class="project-slot__status"><i></i> RUNNABLE</span>
-                  </span>
-                </button>
-                <button
-                  class="project-slot"
-                  type="button"
-                  data-project-selector="cpu"
-                  data-project-name="RISC-V Pipeline Lab"
-                  data-project-code="RISCV-PIPELINE-04"
-                  data-project-source="/CPU.JS"
-                  aria-controls="cpu-project-detail"
-                  aria-pressed="false"
-                >
-                  <span class="project-slot__icon" aria-hidden="true">
-                    <img
-                      src="assets/icons/cpu-core.svg"
-                      alt=""
-                      width="96"
-                      height="72"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span>04</span>
-                  </span>
-                  <span class="project-slot__copy">
-                    <strong>RISC-V Pipeline Lab</strong>
-                    <small>Cycle-level CPU debugger</small>
-                    <span class="project-slot__status"><i></i> RUNNABLE</span>
-                  </span>
-                </button>
-                <div class="catalog-readout">
-                  <span>SELECTED</span>
-                  <strong data-project-readout-name>NINETY-UNION-01</strong>
-                  <span class="alt-data" data-project-readout-source
-                    >SOURCE: NINETYUNION.COM</span
-                  >
-                </div>
-              </aside>
-
-              <article class="project-detail" id="ninety-union-project-detail" data-project-detail="ninety-union" aria-labelledby="ninety-union-project-title">
-                <div class="project-detail__visual" aria-hidden="true">
-                  <div class="project-detail__screen">
-                    <img src="assets/icons/commerce-dispatch.svg" alt="" width="320" height="240" loading="lazy" decoding="async" />
-                    <span class="scan-sweep"></span>
-                    <span class="screen-corner screen-corner--tl"></span>
-                    <span class="screen-corner screen-corner--br"></span>
-                  </div>
-                  <div class="project-detail__telemetry"><span>LIVE STOREFRONT</span></div>
-                </div>
-                <div class="project-detail__content">
-                  <p class="section-label">LIVE E-COMMERCE PLATFORM</p>
-                  <h2 id="ninety-union-project-title">Ninety Union</h2>
-                  <p class="project-lede">I built and launched a multi-brand footwear store with a commerce Admin and creator portal.</p>
-                  <dl class="project-specs">
-                    <div><dt>Storefront</dt><dd>Catalog search, customer accounts, and Stripe checkout</dd></div>
-                    <div><dt>Creators</dt><dd>Applications, promotion codes, and commissions</dd></div>
-                    <div><dt>Migration</dt><dd>9,445 variants reconciled, with historical orders and URLs preserved</dd></div>
-                  </dl>
-                  <div class="project-tags" role="group" aria-label="Technologies">
-                    <span>Next.js</span><span>Medusa</span><span>PostgreSQL</span><span>Stripe</span>
-                  </div>
-                  <div class="window-actions">
-                    <a class="industrial-button industrial-button--primary" href="/projects/ninety-union/">Read case study <span aria-hidden="true">→</span></a>
-                    <a class="industrial-button" href="https://ninetyunion.com/">Visit live site <span aria-hidden="true">↗</span></a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-detail" id="orders-process-project-detail" data-project-detail="orders-process" aria-labelledby="orders-process-project-title" hidden>
-                <div class="project-detail__visual" aria-hidden="true">
-                  <div class="project-detail__screen">
-                    <img src="assets/icons/order-verification.svg" alt="" width="320" height="240" loading="lazy" decoding="async" />
-                    <span class="scan-sweep"></span>
-                    <span class="screen-corner screen-corner--tl"></span>
-                    <span class="screen-corner screen-corner--br"></span>
-                  </div>
-                  <div class="project-detail__telemetry"><span>VALIDATE</span><span>PRINT</span><span>SCAN</span></div>
-                </div>
-                <div class="project-detail__content">
-                  <p class="section-label">WAREHOUSE AUTOMATION</p>
-                  <h2 id="orders-process-project-title">Orders Process</h2>
-                  <p class="project-lede">I automated pick-sheet preparation and built a barcode workflow to verify each shipment.</p>
-                  <dl class="project-specs">
-                    <div><dt>Inputs</dt><dd>Pavo orders, OMS UPC catalog, and tracking CSVs</dd></div>
-                    <div><dt>Outputs</dt><dd>Duplex PDFs with page QR codes and optional Excel</dd></div>
-                    <div><dt>Supabase</dt><dd>Page lookup for checking each shoe UPC and shipping label</dd></div>
-                  </dl>
-                  <div class="project-tags" role="group" aria-label="Technologies">
-                    <span>Python</span><span>Streamlit</span><span>Supabase</span><span>Barcodes</span>
-                  </div>
-                  <div class="window-actions">
-                    <a class="industrial-button industrial-button--primary" href="/projects/orders-process/">Read case study <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-              </article>
-
-              <article
-                class="project-detail"
-                id="biosphere-project-detail"
-                data-project-detail="biosphere"
-                aria-labelledby="biosphere-project-title"
-                hidden
-              >
-                <div class="project-detail__visual">
-                  <div class="project-detail__screen">
-                    <img
-                      src="assets/icons/biosphere-module.svg"
-                      alt="Biosphere ecosystem module with illuminated habitat telemetry"
-                      width="320"
-                      height="240"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div class="scan-sweep" aria-hidden="true"></div>
-                    <span
-                      class="screen-corner screen-corner--tl"
-                      aria-hidden="true"
-                    ></span>
-                    <span
-                      class="screen-corner screen-corner--br"
-                      aria-hidden="true"
-                    ></span>
-                  </div>
-                  <div
-                    class="project-detail__telemetry"
-                    role="group"
-                    aria-label="Project status"
-                  >
-                    <span
-                      ><i class="status-light status-light--green"></i>
-                      AUTONOMOUS</span
-                    >
-                    <span>CANVAS 2D</span>
-                    <span>30 HZ</span>
-                  </div>
-                </div>
-
-                <div class="project-detail__content">
-                  <p class="section-label">ACTIVE RECIPE</p>
-                  <h2 id="biosphere-project-title">Biosphere Unit</h2>
-                  <p class="project-lede">
-                    I built a real-time autonomous ASCII ecosystem with
-                    procedural terrain, evolving wildlife, weather, resources,
-                    and live population telemetry.
-                  </p>
-
-                  <dl class="project-specs">
-                    <div>
-                      <dt>Simulation</dt>
-                      <dd>
-                        Fixed-step agents with energy, aging, reproduction,
-                        inheritance, and mutation
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Behavior</dt>
-                      <dd>
-                        Wandering, seeking, fleeing, separation, hunting, and
-                        habitat boundaries
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>World</dt>
-                      <dd>
-                        Procedural terrain, lake, structures, vegetation,
-                        resources, and weather
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Rendering</dt>
-                      <dd>
-                        Animated ASCII wildlife on a cached, responsive Canvas
-                        2D scene
-                      </dd>
-                    </div>
-                  </dl>
-
-                  <div
-                    class="project-tags"
-                    role="group"
-                    aria-label="Technologies"
-                  >
-                    <span>JavaScript</span>
-                    <span>Canvas 2D</span>
-                    <span>Agent Simulation</span>
-                    <span>Procedural Generation</span>
-                  </div>
-
-                  <p class="project-guide-link"><a href="/projects/ascii-ecosystem/">Read the project guide →</a></p>
-                  <div class="window-actions">
-                    <a
-                      class="industrial-button industrial-button--primary"
-                      href="#ecosystem"
-                    >
-                      <span aria-hidden="true">▶</span>
-                      Launch
-                    </a>
-                    <a
-                      class="industrial-button"
-                      href="https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/ecosystem.js"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View Source <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-
-              <article
-                class="project-detail"
-                id="cpu-project-detail"
-                data-project-detail="cpu"
-                aria-labelledby="cpu-project-title"
-                hidden
-              >
-                <div class="project-detail__visual">
-                  <div
-                    class="project-detail__screen project-detail__screen--cpu"
-                  >
-                    <img
-                      src="assets/icons/cpu-core.svg"
-                      alt="RISC-V processor core with five illuminated pipeline stages"
-                      width="320"
-                      height="240"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div class="scan-sweep" aria-hidden="true"></div>
-                    <span
-                      class="screen-corner screen-corner--tl"
-                      aria-hidden="true"
-                    ></span>
-                    <span
-                      class="screen-corner screen-corner--br"
-                      aria-hidden="true"
-                    ></span>
-                  </div>
-                  <div
-                    class="project-detail__telemetry"
-                    role="group"
-                    aria-label="Project status"
-                  >
-                    <span
-                      ><i class="status-light status-light--green"></i>
-                      VERIFIED</span
-                    >
-                    <span>RV32I</span>
-                    <span>5-STAGE</span>
-                  </div>
-                </div>
-
-                <div class="project-detail__content">
-                  <p class="section-label">ACTIVE RECIPE</p>
-                  <h2 id="cpu-project-title">RISC-V Pipeline Lab</h2>
-                  <p class="project-lede">
-                    I built an interactive cycle-level CPU debugger with
-                    editable assembly, visible hazards, branch prediction, cache
-                    timing, and differential verification.
-                  </p>
-
-                  <dl class="project-specs">
-                    <div>
-                      <dt>Pipeline</dt>
-                      <dd>
-                        IF / ID / EX / MEM / WB with forwarding, stalls, and
-                        flushes
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Toolchain</dt>
-                      <dd>
-                        Two-pass assembler with real RV32I machine-code encoding
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Performance</dt>
-                      <dd>
-                        Adaptive branch predictor, direct-mapped cache, and CPI
-                        telemetry
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Verification</dt>
-                      <dd>
-                        Deterministic tests against an independent sequential
-                        reference model
-                      </dd>
-                    </div>
-                  </dl>
-
-                  <div
-                    class="project-tags"
-                    role="group"
-                    aria-label="Technologies"
-                  >
-                    <span>JavaScript</span>
-                    <span>RISC-V</span>
-                    <span>CPU Architecture</span>
-                    <span>Verification</span>
-                  </div>
-
-                  <p class="project-guide-link"><a href="/projects/risc-v-pipeline-simulator/">Read the project guide →</a></p>
-                  <div class="window-actions">
-                    <a
-                      class="industrial-button industrial-button--primary"
-                      href="#cpu"
-                    >
-                      <span aria-hidden="true">▶</span>
-                      Launch
-                    </a>
-                    <a
-                      class="industrial-button"
-                      href="https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/cpu.js"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View Source <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </div>
           </div>
         </section>
 
@@ -1184,11 +845,12 @@
               <div class="cpu-brand">
                 <span class="cpu-brand__mark" aria-hidden="true"></span>
                 <div class="cpu-brand__copy">
-                  <h1 id="cpu-title">RISC-V Pipeline Lab</h1>
+                  <h2 id="cpu-title">RISC-V Pipeline Lab</h2>
                   <p>RV32I · FIVE-STAGE PIPELINE · CYCLE-LEVEL DEBUGGER</p>
                 </div>
               </div>
               <div class="cpu-header__status">
+                <a class="guide-link" href="/projects/risc-v-pipeline-simulator/">Guide</a>
                 <span
                   class="cpu-state-pill"
                   id="cpu-state"
@@ -1288,7 +950,7 @@
                   >
 1</pre>
                   <textarea
-                    class="cpu-source"
+                    class="cpu-source" wrap="off"
                     id="cpu-source"
                     aria-label="RISC-V assembly source"
                     spellcheck="false"
@@ -1339,7 +1001,6 @@
                       data-stage-instruction
                       >BUBBLE</strong
                     >
-                    <span class="cpu-stage__divider" aria-hidden="true"></span>
                     <span class="cpu-stage__detail" data-stage-detail
                       >No valid instruction</span
                     >
@@ -1354,7 +1015,6 @@
                       data-stage-instruction
                       >BUBBLE</strong
                     >
-                    <span class="cpu-stage__divider" aria-hidden="true"></span>
                     <span class="cpu-stage__detail" data-stage-detail
                       >No valid instruction</span
                     >
@@ -1369,7 +1029,6 @@
                       data-stage-instruction
                       >BUBBLE</strong
                     >
-                    <span class="cpu-stage__divider" aria-hidden="true"></span>
                     <span class="cpu-stage__detail" data-stage-detail
                       >No valid instruction</span
                     >
@@ -1384,7 +1043,6 @@
                       data-stage-instruction
                       >BUBBLE</strong
                     >
-                    <span class="cpu-stage__divider" aria-hidden="true"></span>
                     <span class="cpu-stage__detail" data-stage-detail
                       >No valid instruction</span
                     >
@@ -1399,7 +1057,6 @@
                       data-stage-instruction
                       >BUBBLE</strong
                     >
-                    <span class="cpu-stage__divider" aria-hidden="true"></span>
                     <span class="cpu-stage__detail" data-stage-detail
                       >No valid instruction</span
                     >
@@ -1554,183 +1211,6 @@
         </section>
 
         <section
-          class="site-view"
-          id="resume"
-          data-view="resume"
-          aria-labelledby="resume-title"
-          hidden
-        >
-          <div class="machine-window machine-window--compact">
-            <header class="machine-window__titlebar">
-              <div>
-                <span class="machine-window__kicker"
-                  >DOCUMENT ARCHIVE R-25</span
-                >
-                <h1 id="resume-title">My Resume</h1>
-              </div>
-              <span class="machine-window__grip" aria-hidden="true"></span>
-              <a
-                class="window-close"
-                href="#home"
-                aria-label="Close resume and return home"
-                >×</a
-              >
-            </header>
-
-            <div class="resume-console">
-              <div class="resume-console__vault" aria-hidden="true">
-                <img
-                  src="assets/icons/resume-archive.svg"
-                  alt=""
-                  width="320"
-                  height="240"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="vault-scan"></span>
-              </div>
-              <div class="resume-console__content">
-                <span class="status-badge status-badge--ready">
-                  <i></i> PDF AVAILABLE
-                </span>
-                <h2>View or download my resume</h2>
-                <p>
-                  My resume is ready as a PDF. Open it in a new tab or download
-                  a copy for later.
-                </p>
-                <a
-                  class="document-slot"
-                  href="assets/documents/Michael_Kahen_Resume.pdf?v=20261112"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View Michael Kahen's resume PDF in a new tab"
-                >
-                  <span class="document-slot__icon" aria-hidden="true"
-                    >PDF</span
-                  >
-                  <span>
-                    <strong>Michael_Kahen_Resume.pdf</strong>
-                    <small>Computer engineering resume</small>
-                  </span>
-                  <span class="document-slot__state">READY ↗</span>
-                </a>
-                <p class="technical-note alt-data">
-                  TARGET: /assets/documents/Michael_Kahen_Resume.pdf?v=20261112
-                </p>
-                <div class="window-actions">
-                  <a
-                    class="industrial-button industrial-button--primary"
-                    href="assets/documents/Michael_Kahen_Resume.pdf?v=20261112"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View my resume <span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    class="industrial-button"
-                    href="assets/documents/Michael_Kahen_Resume.pdf?v=20261112"
-                    download="Michael_Kahen_Resume.pdf"
-                  >
-                    Download PDF
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          class="site-view"
-          id="contact"
-          data-view="contact"
-          aria-labelledby="contact-title"
-          hidden
-        >
-          <div class="machine-window machine-window--compact">
-            <header class="machine-window__titlebar">
-              <div>
-                <span class="machine-window__kicker"
-                  >COMMUNICATIONS RADAR C-36</span
-                >
-                <h1 id="contact-title">Contact Me</h1>
-              </div>
-              <span class="machine-window__grip" aria-hidden="true"></span>
-              <a
-                class="window-close"
-                href="#home"
-                aria-label="Close contact and return home"
-                >×</a
-              >
-            </header>
-
-            <div class="contact-console">
-              <div class="contact-console__radar" aria-hidden="true">
-                <span class="radar-grid"></span>
-                <span class="radar-sweep"></span>
-                <span class="radar-blip radar-blip--one"></span>
-                <span class="radar-blip radar-blip--two"></span>
-                <img
-                  src="assets/icons/contact-radar.svg"
-                  alt=""
-                  width="320"
-                  height="240"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="contact-console__content">
-                <span class="status-badge status-badge--ready"
-                  ><i></i> CHANNEL OPEN</span
-                >
-                <h2>Let's connect</h2>
-                <p>
-                  Have a project in mind, a role to discuss, or a question about
-                  my work? Send me an email. You can also find me on GitHub and
-                  LinkedIn.
-                </p>
-                <div class="email-channel">
-                  <span class="email-channel__label">PRIMARY FREQUENCY</span>
-                  <a href="mailto:michael@michaelkahen.com"
-                    >michael@michaelkahen.com</a
-                  >
-                  <button
-                    type="button"
-                    id="copy-email-button"
-                    data-email="michael@michaelkahen.com"
-                  >
-                    Copy address
-                  </button>
-                </div>
-                <div class="contact-links">
-                  <a
-                    class="industrial-button industrial-button--primary"
-                    href="mailto:michael@michaelkahen.com"
-                  >
-                    Compose email
-                  </a>
-                  <a
-                    class="industrial-button"
-                    href="https://www.linkedin.com/in/michaelkahen/"
-                    target="_blank"
-                    rel="me noopener noreferrer"
-                  >
-                    LinkedIn <span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    class="industrial-button"
-                    href="https://github.com/michaelkahen"
-                    target="_blank"
-                    rel="me noopener noreferrer"
-                  >
-                    GitHub <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
           class="site-view site-view--ecosystem"
           id="ecosystem"
           data-view="ecosystem"
@@ -1739,11 +1219,12 @@
         >
           <div class="terminal">
             <header class="topbar">
-              <h1 id="ecosystem-title">
+              <h2 id="ecosystem-title">
                 <span class="shell-user">BIOSPHERE-01</span>:~$ ./ecosystem
                 --watch<span class="cursor" aria-hidden="true"></span>
-              </h1>
+              </h2>
               <div class="ecosystem-header-actions">
+                <a class="guide-link" href="/projects/ascii-ecosystem/">Guide</a>
                 <div class="live-mark" id="live-mark">[ STANDBY ]</div>
                 <a
                   class="ecosystem-close"
@@ -1818,73 +1299,6 @@
           </div>
         </section>
       </main>
-
-      <nav class="quickbar" aria-label="Primary portfolio navigation">
-        <a
-          class="quickbar-slot"
-          href="#home"
-          data-nav-route="home"
-          aria-current="page"
-        >
-          <span class="quickbar-slot__number" aria-hidden="true">1</span>
-          <img src="assets/icons/favicon.svg" alt="" width="38" height="38" />
-          <span>Factory</span>
-        </a>
-        <a class="quickbar-slot" href="#projects" data-nav-route="projects">
-          <span class="quickbar-slot__number" aria-hidden="true">2</span>
-          <span
-            class="quickbar-slot__glyph quickbar-slot__glyph--gear"
-            aria-hidden="true"
-          ></span>
-          <span>Projects</span>
-        </a>
-        <a class="quickbar-slot" href="#resume" data-nav-route="resume">
-          <span class="quickbar-slot__number" aria-hidden="true">3</span>
-          <span
-            class="quickbar-slot__glyph quickbar-slot__glyph--file"
-            aria-hidden="true"
-            >PDF</span
-          >
-          <span>Resume</span>
-        </a>
-        <a
-          class="quickbar-slot quickbar-slot--social"
-          href="https://github.com/michaelkahen"
-          target="_blank"
-          rel="me noopener noreferrer"
-        >
-          <span class="quickbar-slot__number" aria-hidden="true">4</span>
-          <span
-            class="quickbar-slot__glyph quickbar-slot__glyph--code"
-            aria-hidden="true"
-            >&lt;/&gt;</span
-          >
-          <span>GitHub <span aria-hidden="true">↗</span></span>
-        </a>
-        <a
-          class="quickbar-slot quickbar-slot--social"
-          href="https://www.linkedin.com/in/michaelkahen/"
-          target="_blank"
-          rel="me noopener noreferrer"
-        >
-          <span class="quickbar-slot__number" aria-hidden="true">5</span>
-          <span
-            class="quickbar-slot__glyph quickbar-slot__glyph--network"
-            aria-hidden="true"
-            >●─●</span
-          >
-          <span>LinkedIn <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="quickbar-slot" href="#contact" data-nav-route="contact">
-          <span class="quickbar-slot__number" aria-hidden="true">6</span>
-          <span
-            class="quickbar-slot__glyph quickbar-slot__glyph--signal"
-            aria-hidden="true"
-            >)))</span
-          >
-          <span>Contact</span>
-        </a>
-      </nav>
     </div>
 
     <div
@@ -1896,11 +1310,5 @@
     ></div>
     <div class="visually-hidden" id="route-announcer" aria-live="polite"></div>
 
-    <noscript>
-      <p class="noscript-notice">
-        JavaScript is required to run the ecosystem. Portfolio links and project
-        information remain available below.
-      </p>
-    </noscript>
   </body>
 </html>

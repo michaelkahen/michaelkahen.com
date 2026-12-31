@@ -36,11 +36,11 @@ test("the critical path loads only the shared stylesheet and boot controller", (
 		.map((tag) => attribute(tag, "src"))
 		.filter(Boolean);
 
-	assert.deepEqual(stylesheetUrls, ["assets/css/site.css?v=20261204-3"]);
-	assert.deepEqual(scriptUrls, ["assets/js/site.js?v=20260907"]);
+	assert.deepEqual(stylesheetUrls, ["assets/css/site.css?v=20261231"]);
+	assert.deepEqual(scriptUrls, ["assets/js/site.js?v=20261231"]);
 	assert.match(
 		tags("script").find(
-			(tag) => attribute(tag, "src") === "assets/js/site.js?v=20260907",
+			(tag) => attribute(tag, "src") === "assets/js/site.js?v=20261231",
 		),
 		/\sdefer(?:\s|>)/i,
 	);
@@ -114,13 +114,14 @@ test("heavy feature assets are declared as lazy route entry points", () => {
 	);
 
 	assert.ok(shell, "site shell is present");
+	assert.equal(attribute(shell, "data-factory-style"), "assets/css/factory.css?v=20261231");
 	assert.equal(
 		attribute(shell, "data-cpu-script"),
 		"assets/js/cpu.js?v=20260907",
 	);
 	assert.equal(
 		attribute(shell, "data-cpu-style"),
-		"assets/css/cpu.css?v=20260907",
+		"assets/css/cpu.css?v=20261231",
 	);
 	assert.equal(
 		attribute(shell, "data-ecosystem-script"),
@@ -128,7 +129,7 @@ test("heavy feature assets are declared as lazy route entry points", () => {
 	);
 	assert.equal(
 		attribute(shell, "data-ecosystem-style"),
-		"assets/css/ecosystem.css?v=20260907",
+		"assets/css/ecosystem.css?v=20261231",
 	);
 });
 

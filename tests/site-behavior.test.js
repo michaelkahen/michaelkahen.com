@@ -46,6 +46,7 @@ function boot({
 		querySelector() {
 			return this.child || (this.child = new Element());
 		}
+		scrollIntoView() { this.scrolled = true; }
 		focus() {
 			document.activeElement = this;
 		}
@@ -62,6 +63,7 @@ function boot({
 		"contact",
 		"cpu",
 		"ecosystem",
+		"factory",
 	].map((route) => {
 		const view = get(route);
 		view.dataset.view = route;
@@ -200,4 +202,18 @@ test("unknown routes fall back to home", () => {
 	const app = boot({ hash: "#not-a-route" });
 	assert.equal(app.get("home").hidden, false);
 	assert.equal(app.get("site-shell").dataset.route, "home");
+});
+
+test("index anchors keep all portfolio sections readable and both demos inactive", () => {
+	const app = boot();
+	for (const route of ["projects", "resume", "contact", "home"]) {
+		app.window.location.hash = "#" + route;
+		app.window.emit("hashchange");
+		for (const section of ["home", "projects", "resume", "contact"]) {
+			assert.equal(app.get(section).hidden, false);
+		}
+		assert.equal(app.get(route).scrolled, true);
+		assert.equal(app.get("cpu").hidden, true);
+		assert.equal(app.get("ecosystem").hidden, true);
+	}
 });

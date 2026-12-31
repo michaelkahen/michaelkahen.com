@@ -11,23 +11,19 @@
 		document.querySelectorAll("[data-nav-route]"),
 	);
 	const machines = Array.from(document.querySelectorAll("[data-machine]"));
-	const projectSelectors = Array.from(
-		document.querySelectorAll("[data-project-selector]"),
-	);
-	const projectDetails = Array.from(
-		document.querySelectorAll("[data-project-detail]"),
-	);
-	const projectReadoutName = document.querySelector(
-		"[data-project-readout-name]",
-	);
-	const projectReadoutSource = document.querySelector(
-		"[data-project-readout-source]",
-	);
+	const index = document.querySelector(".index");
+	const indexSections = new Set(["home", "projects", "contact", "resume"]);
+	let factoryStyles;
 	const routes = {
 		home: {
 			title: "Michael Kahen | Computer Engineer & Software Developer",
-			announcement: "Factory floor",
+			announcement: "Portfolio",
 			navigationRoute: "home",
+		},
+		factory: {
+			title: "Factory | Michael Kahen",
+			announcement: "Factory floor",
+			navigationRoute: "factory",
 		},
 		projects: {
 			title: "Projects | Michael Kahen",
@@ -79,7 +75,6 @@
 
 	let activeRoute = null;
 	let toastTimer = 0;
-	let toastFrame = 0;
 	let altModeEnabled = readPreference("mk-alt-mode") === "enabled";
 	const motionPreference = window.matchMedia(
 		"(prefers-reduced-motion: reduce)",
@@ -148,17 +143,10 @@
 
 	function showToast(message) {
 		window.clearTimeout(toastTimer);
-		window.cancelAnimationFrame(toastFrame);
 		toast.textContent = message;
 		toast.hidden = false;
-		toast.classList.remove("is-visible");
-		toastFrame = window.requestAnimationFrame(() => {
-			toast.classList.add("is-visible");
-			toastFrame = 0;
-		});
 		toastTimer = window.setTimeout(() => {
 			toast.hidden = true;
-			toast.classList.remove("is-visible");
 		}, 2200);
 	}
 
@@ -208,34 +196,40 @@
 			window.CPU_LAB.setActive(false);
 		}
 
+		// The index uses ordinary anchors. Only the full-screen tools replace it.
+		index.hidden = !indexSections.has(route);
 		views.forEach((view, viewRoute) => {
-			const isCurrent = viewRoute === route;
-			view.hidden = !isCurrent;
-			view.setAttribute("aria-hidden", String(!isCurrent));
+			view.hidden = indexSections.has(viewRoute) ? index.hidden : viewRoute !== route;
 		});
+
+		if (route === "factory" && !factoryStyles) {
+			factoryStyles = loadStylesheet(shell.dataset.factoryStyle)
+				.then(() => nextView.classList.add("ready"))
+				.catch(() => {
+					factoryStyles = null;
+					showToast("Unable to load the factory view");
+					window.location.hash = "home";
+				});
+		}
 
 		activeRoute = route;
 		shell.dataset.route = route;
 		document.title = routes[route].title;
 		updateNavigation(route);
-		nextView.scrollTop = 0;
-
-		nextView.classList.remove("is-entering");
-		window.requestAnimationFrame(() => {
-			nextView.classList.add("is-entering");
-			window.setTimeout(() => {
-				nextView.classList.remove("is-entering");
-			}, 280);
-		});
-
-		if (featureModules[route]) {
-			loadFeatureModule(route);
+		if (moveFocus || route !== "home") {
+			nextView.scrollIntoView({ block: "start" });
 		}
 
+		const ready = route === "factory" ? factoryStyles :
+			featureModules[route] && loadFeatureModule(route);
+
 		if (moveFocus) {
-			window.requestAnimationFrame(() => {
+			// Lazy views hide their headings until the stylesheet has loaded.
+			const focus = () => window.requestAnimationFrame(() => {
 				if (activeRoute === route) focusViewHeading(nextView);
 			});
+			if (ready) ready.then(focus);
+			else focus();
 		}
 
 		routeAnnouncer.textContent = routes[route].announcement + " opened";
@@ -297,10 +291,13 @@
 		const content = document.createElement("div");
 		const title = document.createElement("strong");
 		const detail = document.createElement("small");
+		const back = document.createElement("a");
+		back.href = "#projects";
+		back.textContent = "← Back to projects";
 		content.className = "feature-loader__error";
 		title.textContent = feature.failureTitle;
 		detail.textContent = error.message;
-		content.append(title, detail);
+		content.append(title, detail, back);
 		feature.loader.replaceChildren(content);
 		feature.loader.setAttribute("role", "alert");
 		showToast(feature.failureToast);
@@ -362,26 +359,6 @@
 
 	function setFactoryRoute(machineName) {
 		factoryMap.dataset.activeMachine = machineName || "";
-	}
-
-	function selectProject(selector) {
-		const projectName = selector.dataset.projectName;
-		const selectedProject = selector.dataset.projectSelector;
-
-		projectSelectors.forEach((projectSelector) => {
-			const isSelected = projectSelector === selector;
-			projectSelector.classList.toggle("is-selected", isSelected);
-			projectSelector.setAttribute("aria-pressed", String(isSelected));
-		});
-
-		projectDetails.forEach((detail) => {
-			detail.hidden = detail.dataset.projectDetail !== selectedProject;
-		});
-
-		projectReadoutName.textContent = selector.dataset.projectCode;
-		projectReadoutSource.textContent =
-			"SOURCE: " + selector.dataset.projectSource;
-		routeAnnouncer.textContent = projectName + " details selected";
 	}
 
 	function machineLostFocus(machine) {
@@ -446,12 +423,6 @@
 		});
 	});
 
-	projectSelectors.forEach((selector) => {
-		selector.addEventListener("click", () => {
-			selectProject(selector);
-		});
-	});
-
 	altModeButton.addEventListener("click", () => {
 		setAltMode(!altModeEnabled, true);
 	});
@@ -502,6 +473,7 @@
 
 	document.querySelector(".skip-link").addEventListener("click", (event) => {
 		event.preventDefault();
+		views.get(activeRoute).scrollIntoView({ block: "start" });
 		focusViewHeading(views.get(activeRoute));
 	});
 

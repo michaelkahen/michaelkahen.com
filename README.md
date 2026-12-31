@@ -1,13 +1,13 @@
 # michaelkahen.com
 
-This repository contains the source for my personal engineering portfolio. I
-present the site as an interactive industrial control system rather than a
-conventional collection of pages.
+My personal portfolio uses a compact project index, a pixel computer and
+a lavender palette. Each project has a permanent page. The expandable
+engineering notes keep project summaries, technical details and direct demo
+links on the homepage.
 
-I draw the visual language from factory automation, logistics networks, rugged
-control panels, and monochrome terminals. I use original SVG machinery,
-animated belts and signals, technical readouts, and compact system controls to
-support the theme without relying on external frameworks or game assets.
+The original [factory map](https://michaelkahen.com/#factory) is available
+from the footer. Its illustrations, alternate labels and motion settings
+remain interactive. The factory stylesheet loads on demand.
 
 ## Experience
 
@@ -20,7 +20,6 @@ Each project has a permanent guide or case study.
   storefront, commerce backend, creator portal, and Squarespace migration.
 - [Orders Process](https://michaelkahen.com/projects/orders-process/) covers
   warehouse pick sheets, Supabase batch storage, and barcode verification.
-
 - [RISC-V pipeline simulator](https://michaelkahen.com/projects/risc-v-pipeline-simulator/):
   five-stage execution, forwarding, load-use hazards, branch prediction, cache
   timing, and executable assembly examples.
@@ -39,8 +38,8 @@ and a global motion control.
 I intentionally keep the production site self-contained:
 
 - `index.html` defines the site's semantic structure.
-- `assets/css/site.css` contains the shared industrial design system,
-  responsive behavior, animation states, and component styling.
+- `assets/css/site.css` styles the index and shared demo controls.
+- `assets/css/factory.css` styles the optional factory view.
 - `assets/js/site.js` manages routing, focus, navigation state, display
   preferences, and interactions.
 - `assets/icons/` contains the original SVG artwork and site identity.
@@ -48,7 +47,7 @@ I intentionally keep the production site self-contained:
 - `projects/*/index.html` contains static project guides with their own titles,
   descriptions, canonicals, and structured data.
 - `assets/css/project.css` styles the guides without a JavaScript dependency.
-- `sitemap.xml` lists the homepage and both project guides.
+- `sitemap.xml` lists the homepage and all four project pages.
 
 ## Performance
 
@@ -94,6 +93,7 @@ For the October 2026 search baseline and deployment checks, see
 │   ├── css/
 │   │   ├── cpu.css
 │   │   ├── ecosystem.css
+│   │   ├── factory.css
 │   │   ├── project.css
 │   │   └── site.css
 │   ├── documents/
@@ -103,6 +103,7 @@ For the October 2026 search baseline and deployment checks, see
 │   │   ├── apple-touch-icon.png
 │   │   ├── biosphere-module.svg
 │   │   ├── commerce-dispatch.svg
+│   │   ├── computer.svg
 │   │   ├── contact-radar.svg
 │   │   ├── cpu-core.svg
 │   │   ├── favicon-48x48.png
@@ -112,13 +113,16 @@ For the October 2026 search baseline and deployment checks, see
 │   │   ├── icon-192.png
 │   │   ├── icon-512.png
 │   │   ├── linkedin-relay.svg
+│   │   ├── maskable-512.png
 │   │   ├── order-verification.svg
 │   │   ├── project-assembler.svg
 │   │   └── resume-archive.svg
 │   ├── images/
+│   │   ├── ascii-ecosystem-social-card.png
 │   │   ├── michael-kahen-social-card.png
 │   │   ├── ninety-union-social-card.png
-│   │   └── orders-process-social-card.png
+│   │   ├── orders-process-social-card.png
+│   │   └── risc-v-pipeline-simulator-social-card.png
 │   └── js/
 │       ├── cpu.js
 │       ├── ecosystem.js
