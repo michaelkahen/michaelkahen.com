@@ -139,22 +139,6 @@ details[open] > summary::before { content: "−"; }
 .foot { margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 16px; }
 .foot a { font-size: 14px; color: var(--muted); }
 
-/* Leave 4px of paper on each side of the square via. */
-.notes article, #contact, #resume, .foot { position: relative; }
-:is(.notes article, #contact, #resume, .foot)::before {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  inset: -4px 0 auto;
-  margin-inline: auto;
-  box-sizing: border-box;
-  width: 8px;
-  height: 8px;
-  border: 1px solid #a69cbe;
-  box-shadow: 0 0 0 4px var(--paper);
-  background: var(--paper);
-}
-
 @media (max-width: 680px) {
   .index { padding-top: max(36px, env(safe-area-inset-top)); }
   .computer { width: 86px; height: auto; margin: 0 0 16px -8px; }

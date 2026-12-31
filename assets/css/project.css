@@ -66,26 +66,6 @@ thead { background: #ece8f5; }
 .related h2 { font-size: 23px; }
 .project-footer { padding: 18px 0 max(44px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 14px; }
 .project-footer a:first-child { margin-right: auto; }
-/* Leave 4px of paper on each side of the square via. */
-.project-header, .contents, .related, .project-footer { position: relative; }
-:is(.contents, .related, .project-footer)::before,
-:is(.project-header, .contents)::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  inset: -4px 0 auto;
-  margin-inline: auto;
-  box-sizing: border-box;
-  width: 8px;
-  height: 8px;
-  border: 1px solid #a69cbe;
-  box-shadow: 0 0 0 4px var(--paper);
-  background: var(--paper);
-}
-:is(.project-header, .contents)::after { top: auto; bottom: -5px; }
-.contents:last-child { margin-bottom: 0; border-bottom-color: transparent; }
-.contents:last-child::after { content: none; }
-
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .project-header { padding-block: max(25px, env(safe-area-inset-top)) 10px; gap: 12px; }
