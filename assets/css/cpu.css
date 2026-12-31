@@ -22,7 +22,7 @@
 .cpu-app__header, .cpu-panel__header, .cpu-statusbar { justify-content: space-between; }
 .cpu-app__header { padding-block: 16px; border-bottom: 1px solid var(--rule); }
 .cpu-brand__mark { width: 52px; height: 42px; background: url(../icons/computer.svg) center/contain no-repeat; }
-.cpu-brand h2 { font-size: 22px; line-height: 1.2; letter-spacing: -.04em; font-weight: 650; }
+.cpu-brand h1 { font-size: 22px; line-height: 1.2; letter-spacing: -.04em; font-weight: 650; }
 .cpu-brand p, .cpu-state-pill, .cpu-panel__header span, .cpu-statusbar__hint, .cpu-telemetry, .cpu-event-panel__label {
   font: 11px/1.5 var(--mono-font); color: var(--muted);
 }
@@ -136,7 +136,7 @@
 }
 @media (max-width: 560px) {
   .cpu-brand__mark, .cpu-brand p, .cpu-panel__header span { display: none; }
-  .cpu-brand h2 { font-size: 17px; }
+  .cpu-brand h1 { font-size: 17px; }
   .cpu-app__header { display: grid; grid-template-columns: 1fr auto auto; gap: 2px 10px; }
   .cpu-header__status { display: contents; }
   .cpu-state-pill { grid-area: 2 / 1; }

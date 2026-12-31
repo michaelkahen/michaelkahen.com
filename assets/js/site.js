@@ -21,8 +21,8 @@
 			navigationRoute: "projects",
 		},
 		ecosystem: {
-			title: "Autonomous Ecosystem | Michael Kahen",
-			announcement: "Autonomous ecosystem simulation",
+			title: "ASCII ecosystem simulation | Michael Kahen",
+			announcement: "ASCII ecosystem simulation",
 			navigationRoute: "projects",
 		},
 		cpu: {
@@ -48,7 +48,7 @@
 			loader: document.getElementById("ecosystem-loader"),
 			scriptUrl: shell.dataset.ecosystemScript,
 			stylesheetUrl: shell.dataset.ecosystemStyle,
-			failureTitle: "Biosphere Unit couldn’t load",
+			failureTitle: "ASCII ecosystem simulation couldn’t load",
 			respectsMotionPreference: true,
 		},
 		cpu: {
@@ -74,6 +74,14 @@
 
 	document.querySelectorAll("[data-view]").forEach((view) => {
 		views.set(view.dataset.view, view);
+	});
+
+	// Demo views are mutually exclusive and only available with JavaScript.
+	document.querySelectorAll("#cpu-title, #ecosystem-title").forEach((title) => {
+		const heading = document.createElement("h1");
+		heading.id = title.id;
+		heading.append(...title.childNodes);
+		title.replaceWith(heading);
 	});
 
 	function readPreference(key) {
