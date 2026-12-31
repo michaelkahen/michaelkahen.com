@@ -36,11 +36,11 @@ test("the critical path loads only the shared stylesheet and boot controller", (
 		.map((tag) => attribute(tag, "src"))
 		.filter(Boolean);
 
-	assert.deepEqual(stylesheetUrls, ["assets/css/site.css?v=20261231-6"]);
-	assert.deepEqual(scriptUrls, ["assets/js/site.js?v=20261231-3"]);
+	assert.deepEqual(stylesheetUrls, ["assets/css/site.css?v=20261231-7"]);
+	assert.deepEqual(scriptUrls, ["assets/js/site.js?v=20261231-4"]);
 	assert.match(
 		tags("script").find(
-			(tag) => attribute(tag, "src") === "assets/js/site.js?v=20261231-3",
+			(tag) => attribute(tag, "src") === "assets/js/site.js?v=20261231-4",
 		),
 		/\sdefer(?:\s|>)/i,
 	);
@@ -95,7 +95,7 @@ test("homepage arrows distinguish project pages from external sites", () => {
 
 test("resume references retain a single cache version and the real filename", () => {
 	const urls = [...html.matchAll(/Michael_Kahen_Resume\.pdf\?v=([^"\s<]+)/g)];
-	assert.equal(urls.length, 5);
+	assert.equal(urls.length, 6);
 	assert.equal(new Set(urls.map((match) => match[1])).size, 1);
 	assert.match(html, /download="Michael_Kahen_Resume\.pdf"/);
 });
@@ -129,7 +129,7 @@ test("heavy feature assets are declared as lazy route entry points", () => {
 	);
 	assert.equal(
 		attribute(shell, "data-cpu-style"),
-		"assets/css/cpu.css?v=20261231",
+		"assets/css/cpu.css?v=20261231-2",
 	);
 	assert.equal(
 		attribute(shell, "data-ecosystem-script"),
@@ -137,7 +137,7 @@ test("heavy feature assets are declared as lazy route entry points", () => {
 	);
 	assert.equal(
 		attribute(shell, "data-ecosystem-style"),
-		"assets/css/ecosystem.css?v=20261231",
+		"assets/css/ecosystem.css?v=20261231-2",
 	);
 });
 

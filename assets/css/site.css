@@ -14,7 +14,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body, p, h1, h2, h3, h4, ul, dd { margin: 0; }
+body, p, h1, h2, h3, ul, dd { margin: 0; }
 button, input, select, textarea { font: inherit; }
 button, summary { cursor: pointer; }
 a { text-decoration: none; color: inherit; }
@@ -44,7 +44,7 @@ a, button, summary { touch-action: manipulation; }
   color: var(--muted);
   overflow-wrap: anywhere;
 }
-.index :is(h1,h2,h3,h4) {
+.index :is(h1,h2,h3), #about-title {
   color: var(--ink); line-height: 1.15; font-weight: 600;
   letter-spacing: -.035em; text-wrap: balance;
 }
@@ -118,14 +118,14 @@ a, button, summary { touch-action: manipulation; }
 .directory a:hover { text-decoration: none; color: var(--accent); }
 .directory a:hover .leader { border-color: currentColor; }
 .notes { margin-top: 5px; }
-.notes p a { text-decoration: underline; text-underline-offset: 3px; }
+.bio a, .notes p a { text-decoration: underline; text-underline-offset: 3px; }
 summary { list-style: none; font-size: 14px; font-weight: 500; }
 summary::-webkit-details-marker { display: none; }
 summary::before { content: "+"; width: 1em; font: 17px/1 var(--mono-font); }
 details[open] > summary::before { content: "−"; }
-.notes h3 { font-size: 22px; margin-top: 18px; }
+#about-title { font-size: 22px; margin-top: 18px; }
 .notes article { margin-block: 24px; padding-top: 24px; border-top: 1px solid var(--rule); }
-.notes h4 { font-size: 19px; margin-bottom: 10px; }
+.notes h3 { font-size: 19px; margin-bottom: 10px; }
 .specs { margin-top: 6px; }
 .specs dl div { display: grid; grid-template-columns: 25% 1fr; gap: 10px; padding-block: 6px; }
 .specs dt { color: var(--ink); font-weight: 550; }

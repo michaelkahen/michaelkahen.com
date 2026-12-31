@@ -1,0 +1,16 @@
+# Michael Kahen
+
+Michael Kahen is a computer engineer and Stony Brook University Class of 2025 graduate. Since May 2023, he has worked as Technology and Operations Manager at Lady Couture of NY in Mineola, NY. His work includes full-stack development. He built NinetyUnion.com with TypeScript, Next.js, React, Medusa, PostgreSQL, Redis, Meilisearch, and Stripe.
+
+## Projects
+
+- [Ninety Union e-commerce platform](https://michaelkahen.com/projects/ninety-union/)
+- [Pick Sheets & Barcode Verification](https://michaelkahen.com/projects/orders-process/)
+- [ASCII ecosystem simulation](https://michaelkahen.com/projects/ascii-ecosystem/)
+- [RISC-V pipeline simulator](https://michaelkahen.com/projects/risc-v-pipeline-simulator/)
+
+## Resume and profiles
+
+- [Resume (PDF)](https://michaelkahen.com/assets/documents/Michael_Kahen_Resume.pdf?v=20261112)
+- [GitHub](https://github.com/michaelkahen)
+- [LinkedIn](https://www.linkedin.com/in/michaelkahen/)

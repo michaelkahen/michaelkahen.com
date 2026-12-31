@@ -178,8 +178,8 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261231-6" />
-    <script defer src="assets/js/site.js?v=20261231-3"></script>
+    <link rel="stylesheet" href="assets/css/site.css?v=20261231-7" />
+    <script defer src="assets/js/site.js?v=20261231-4"></script>
   </head>
   <body>
     <a class="skip-link" href="#site-content">Skip to content</a>
@@ -189,9 +189,9 @@
       id="site-shell"
       data-route="home"
       data-ecosystem-script="assets/js/ecosystem.js?v=20261231"
-      data-ecosystem-style="assets/css/ecosystem.css?v=20261231"
+      data-ecosystem-style="assets/css/ecosystem.css?v=20261231-2"
       data-cpu-script="assets/js/cpu.js?v=20260907"
-      data-cpu-style="assets/css/cpu.css?v=20261231"
+      data-cpu-style="assets/css/cpu.css?v=20261231-2"
     >
       <main id="site-content" tabindex="-1">
         <div class="index">
@@ -215,7 +215,7 @@
             </svg>
             <h1 id="home-title">Michael Kahen</h1>
             <p class="role">Computer Engineer</p>
-            <p class="bio">I'm Michael Kahen, a computer engineer and Stony Brook University Class of 2025 graduate. I build software, developer tools, and automations. My projects span <span class="keep">e-commerce</span>, warehouse operations, computer architecture, and ecosystem simulation.</p>
+            <p class="bio">I'm Michael Kahen, a computer engineer and Stony Brook University Class of 2025 graduate. I'm the Technology and Operations Manager at Lady Couture of NY, where I built and run <a href="https://ninetyunion.com/">NinetyUnion.com</a> and automate the warehouse and inventory systems behind it. I build software, developer tools, and automations. My projects span <span class="keep">e-commerce</span>, warehouse operations, computer architecture, and ecosystem simulation.</p>
             <nav class="links" aria-label="Portfolio">
               <a href="assets/documents/Michael_Kahen_Resume.pdf?v=20261112" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">→</span></a>
               <a href="https://github.com/michaelkahen" target="_blank" rel="me noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -241,7 +241,7 @@
               </li>
               <li>
                 <a href="/projects/ascii-ecosystem/">
-                  <strong>Biosphere Unit</strong><span class="leader"></span>
+                  <strong>ASCII ecosystem simulation</strong><span class="leader"></span>
                   <span class="type">Autonomous ecosystem</span><span class="arrow" aria-hidden="true">→</span>
                 </a>
               </li>
@@ -254,9 +254,9 @@
             </ul>
             <details class="notes">
               <summary>Engineering notes</summary>
-              <h3 id="about-title">Computer engineering and software projects</h3>
+              <p id="about-title">Computer engineering and software projects</p>
               <article id="ninety-union-project-detail">
-                <h4 id="ninety-union-project-title"><a href="/projects/ninety-union/">Ninety Union e-commerce platform</a></h4>
+                <h3 id="ninety-union-project-title"><a href="/projects/ninety-union/">Ninety Union e-commerce platform</a></h3>
                 <p>Built a Next.js storefront, Medusa commerce backend, and creator portal. Migrated 9,445 product variants from Squarespace.</p>
                 <details class="specs">
                   <summary>Technical details</summary>
@@ -274,7 +274,7 @@
                 </div>
               </article>
               <article id="orders-process-project-detail">
-                <h4 id="orders-process-project-title"><a href="/projects/orders-process/">Pick Sheets &amp; Barcode&nbsp;Verification</a></h4>
+                <h3 id="orders-process-project-title"><a href="/projects/orders-process/">Pick Sheets &amp; Barcode&nbsp;Verification</a></h3>
                 <p>Built a Python and Supabase tool that turns order exports into warehouse pick sheets and verifies shoe UPCs and shipping labels.</p>
                 <details class="specs">
                   <summary>Technical details</summary>
@@ -291,8 +291,8 @@
                 </div>
               </article>
               <article id="biosphere-project-detail">
-                <h4 id="biosphere-project-title"><a href="/projects/ascii-ecosystem/">ASCII ecosystem simulation</a></h4>
-                <p>Watch autonomous wildlife seek food, hunt, reproduce, and inherit traits in a procedural world. My Biosphere Unit combines fixed-step agent behavior with responsive Canvas 2D rendering.</p>
+                <h3 id="biosphere-project-title"><a href="/projects/ascii-ecosystem/">ASCII ecosystem simulation</a></h3>
+                <p>Watch autonomous wildlife seek food, hunt, reproduce, and inherit traits in a procedural world. The simulation combines fixed-step agent behavior with responsive Canvas 2D rendering.</p>
                 <details class="specs">
                   <summary>Technical details</summary>
                   <p>I built a real-time autonomous ASCII ecosystem with procedural terrain, evolving wildlife, weather, resources, and live population telemetry.</p>
@@ -306,12 +306,12 @@
                 </details>
                 <div class="links">
                   <a href="/projects/ascii-ecosystem/">Read how the ecosystem works and run the simulation →</a>
-                  <a class="js-only" href="#ecosystem">Launch Biosphere Unit →</a>
+                  <a class="js-only" href="#ecosystem">Launch ASCII ecosystem simulation →</a>
                   <a href="https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/ecosystem.js" target="_blank" rel="noopener noreferrer">View Source <span aria-hidden="true">↗</span></a>
                 </div>
               </article>
               <article id="cpu-project-detail">
-                <h4 id="cpu-project-title"><a href="/projects/risc-v-pipeline-simulator/">RISC-V pipeline simulator</a></h4>
+                <h3 id="cpu-project-title"><a href="/projects/risc-v-pipeline-simulator/">RISC-V pipeline simulator</a></h3>
                 <p>Write RV32I assembly and step through a five-stage CPU pipeline. My RISC-V Pipeline Lab exposes forwarding, load-use stalls, branch prediction, data-cache timing, and register changes.</p>
                 <details class="specs">
                   <summary>Technical details</summary>
@@ -330,7 +330,7 @@
                   <a href="https://github.com/michaelkahen/michaelkahen.com/blob/main/assets/js/cpu.js" target="_blank" rel="noopener noreferrer">View Source <span aria-hidden="true">↗</span></a>
                 </div>
               </article>
-              <p>For my background, <a href="#resume">view my engineering resume</a>.
+              <p>For my background, <a href="assets/documents/Michael_Kahen_Resume.pdf?v=20261112" target="_blank" rel="noopener noreferrer">view my engineering resume</a>.
                 Have a role or project to discuss? <a href="#contact">Contact me</a>,
                 browse <a href="https://github.com/michaelkahen">my GitHub projects</a>,
                 or connect on <a href="https://www.linkedin.com/in/michaelkahen/">LinkedIn</a>.</p>
